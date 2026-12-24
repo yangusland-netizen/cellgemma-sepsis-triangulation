@@ -1,0 +1,29 @@
+{
+  "title": "Triangulating single cell perturbation modeling with preregistered target trial emulations for sepsis drug repurposing (Analytic Code, Calibrated PBMC Decoder, and Aggregated Trial Summaries)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Yang, Tao"
+    }
+  ],
+  "description": "Complete end-to-end Python and DuckDB source code, multilingual 58-drug ATC-4 dictionary, primary human myeloid Stage-2 scale calibration parameters for CellGemma-E4B, cryptographic SHA-256 outcome-blinding verification gates, and aggregated target-trial summary outputs accompanying the npj Digital Medicine manuscript 'Triangulating single cell perturbation modeling with preregistered target trial emulations for sepsis drug repurposing' (OSF Preregistration: https://osf.io/5vxft). Contains zero patient-level clinical data in strict compliance with PhysioNet and AmsterdamUMCdb Data Use Agreements.",
+  "keywords": [
+    "sepsis",
+    "single-cell foundation model",
+    "CellGemma-E4B",
+    "target trial emulation",
+    "clone-censor-weight",
+    "drug repurposing",
+    "propofol",
+    "digital medicine"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://osf.io/5vxft",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Strictly block all patient-level clinical parquets, DuckDB files, and sealed outcome vaults (DUA compliance)
+*.parquet
+*.duckdb
+*.db
+*.sqlite
+*.h5ad
+*.rds
+.outcomes_vault*
+data/
+outputs/clinical_blinded/
+outputs/clinical_sealed_outcomes/
+__pycache__/
+*.pyc

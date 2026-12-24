@@ -1,0 +1,589 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Multi-language (US/NL/CH) ATC Level-4 Small-Molecule ICU/ED Dictionary with Canonical SMILES & Clinical Plasma Cmax (uM) for CellGemma-E4B Virtual Perturbation & Transatlantic Target Trial Emulation",
+    "cohorts_supported": ["eICU-CRD_v2.0", "MC-MED_v1.0.1", "AmsterdamUMCdb_v1.0.2", "HiRID_v1.1.1"]
+  },
+  "drugs": [
+    {
+      "generic_name": "Hydrocortisone",
+      "atc4_code": "H02AB",
+      "atc4_name": "Glucocorticoids (Systemic Corticosteroids)",
+      "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](O)C[C@]4(C)[C@H]3CC[C@]4(O)C(=O)CO",
+      "clinical_cmax_um": 3.5,
+      "en_patterns": ["hydrocortisone", "solu-cortef", "cortef"],
+      "nl_patterns": ["hydrocortison", "solu cortef"],
+      "hirid_pharmaids": [1000383, 1000770]
+    },
+    {
+      "generic_name": "Dexamethasone",
+      "atc4_code": "H02AB",
+      "atc4_name": "Glucocorticoids (Systemic Corticosteroids)",
+      "smiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@]2(C)[C@@]1(O)C(=O)CO",
+      "clinical_cmax_um": 0.25,
+      "en_patterns": ["dexamethasone", "decadron"],
+      "nl_patterns": ["dexamethason"],
+      "hirid_pharmaids": [1000929, 1000325, 1000769]
+    },
+    {
+      "generic_name": "Methylprednisolone",
+      "atc4_code": "H02AB",
+      "atc4_name": "Glucocorticoids (Systemic Corticosteroids)",
+      "smiles": "C[C@H]1C[C@H]2[C@@H]3C[C@H](C)C4=CC(=O)C=C[C@]4(C)[C@H]3[C@@H](O)C[C@]2(C)[C@@]1(O)C(=O)CO",
+      "clinical_cmax_um": 2.5,
+      "en_patterns": ["methylprednisolone", "solu-medrol", "medrol"],
+      "nl_patterns": ["methylprednisolon", "solu-medrol"],
+      "hirid_pharmaids": [1000431, 1000432, 1000433, 1000434, 1000435]
+    },
+    {
+      "generic_name": "Prednisolone",
+      "atc4_code": "H02AB",
+      "atc4_name": "Glucocorticoids (Systemic Corticosteroids)",
+      "smiles": "C[C@]12C[C@H](O)[C@H]3[C@@H](CCC4=CC(=O)C=C[C@@]43C)[C@@H]1CC[C@]2(O)C(=O)CO",
+      "clinical_cmax_um": 1.2,
+      "en_patterns": ["prednisolone", "prednisone"],
+      "nl_patterns": ["prednisolon", "prednison"],
+      "hirid_pharmaids": [1000486, 1000487, 1000488, 151]
+    },
+    {
+      "generic_name": "Pantoprazole",
+      "atc4_code": "A02BC",
+      "atc4_name": "Proton Pump Inhibitors (Stress Ulcer Prophylaxis)",
+      "smiles": "COc1ccnc(CS(=O)c2nc3cc(OC(F)F)ccc3[nH]2)c1OC",
+      "clinical_cmax_um": 6.5,
+      "en_patterns": ["pantoprazole", "protonix"],
+      "nl_patterns": ["pantoprazol", "pantozol"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Esomeprazole",
+      "atc4_code": "A02BC",
+      "atc4_name": "Proton Pump Inhibitors (Stress Ulcer Prophylaxis)",
+      "smiles": "COc1ccc2[nH]c([S@@](=O)Cc3ncc(C)c(OC)c3C)nc2c1",
+      "clinical_cmax_um": 4.5,
+      "en_patterns": ["esomeprazole", "nexium"],
+      "nl_patterns": ["esomeprazol", "nexium"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Omeprazole",
+      "atc4_code": "A02BC",
+      "atc4_name": "Proton Pump Inhibitors (Stress Ulcer Prophylaxis)",
+      "smiles": "COc1ccc2[nH]c(S(=O)Cc3ncc(C)c(OC)c3C)nc2c1",
+      "clinical_cmax_um": 3.2,
+      "en_patterns": ["omeprazole", "prilosec"],
+      "nl_patterns": ["omeprazol", "losec"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Lansoprazole",
+      "atc4_code": "A02BC",
+      "atc4_name": "Proton Pump Inhibitors (Stress Ulcer Prophylaxis)",
+      "smiles": "Cc1c(OCC(F)(F)F)ccnc1CS(=O)c1nc2ccccc2[nH]1",
+      "clinical_cmax_um": 2.8,
+      "en_patterns": ["lansoprazole", "prevacid"],
+      "nl_patterns": ["lansoprazol"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Famotidine",
+      "atc4_code": "A02BA",
+      "atc4_name": "H2-Receptor Antagonists",
+      "smiles": "NC(N)=Nc1scc(CSCCC(=N)NS(N)(=O)=O)n1",
+      "clinical_cmax_um": 0.5,
+      "en_patterns": ["famotidine", "pepcid"],
+      "nl_patterns": ["famotidine"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Ranitidine",
+      "atc4_code": "A02BA",
+      "atc4_name": "H2-Receptor Antagonists",
+      "smiles": "CNC(/C=C/[N+](=O)[O-])=NCCSCc1ccc(CN(C)C)o1",
+      "clinical_cmax_um": 1.8,
+      "en_patterns": ["ranitidine", "zantac"],
+      "nl_patterns": ["ranitidine", "zantac"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Atorvastatin",
+      "atc4_code": "C10AA",
+      "atc4_name": "HMG CoA Reductase Inhibitors (Statins)",
+      "smiles": "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CC[C@@H](O)C[C@@H](O)CC(=O)O",
+      "clinical_cmax_um": 0.12,
+      "en_patterns": ["atorvastatin", "lipitor"],
+      "nl_patterns": ["atorvastatine", "lipitor"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Simvastatin",
+      "atc4_code": "C10AA",
+      "atc4_name": "HMG CoA Reductase Inhibitors (Statins)",
+      "smiles": "CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@H]21",
+      "clinical_cmax_um": 0.08,
+      "en_patterns": ["simvastatin", "zocor"],
+      "nl_patterns": ["simvastatine", "zocor"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Rosuvastatin",
+      "atc4_code": "C10AA",
+      "atc4_name": "HMG CoA Reductase Inhibitors (Statins)",
+      "smiles": "CC(C)c1nc(N(C)S(C)(=O)=O)nc(-c2ccc(F)cc2)c1/C=C/[C@@H](O)C[C@@H](O)CC(=O)O",
+      "clinical_cmax_um": 0.05,
+      "en_patterns": ["rosuvastatin", "crestor"],
+      "nl_patterns": ["rosuvastatine", "crestor"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Pravastatin",
+      "atc4_code": "C10AA",
+      "atc4_name": "HMG CoA Reductase Inhibitors (Statins)",
+      "smiles": "CC[C@H](C)C(=O)O[C@H]1C[C@H](O)C=C2C=C[C@H](C)[C@H](CC[C@@H](O)C[C@@H](O)CC(=O)O)[C@H]21",
+      "clinical_cmax_um": 0.10,
+      "en_patterns": ["pravastatin", "pravachol"],
+      "nl_patterns": ["pravastatine"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Metoprolol",
+      "atc4_code": "C07AB",
+      "atc4_name": "Beta-Blocking Agents, Selective",
+      "smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "clinical_cmax_um": 0.6,
+      "en_patterns": ["metoprolol", "lopressor", "toprol"],
+      "nl_patterns": ["metoprolol", "selokeen"],
+      "hirid_pharmaids": [1000758, 1000596, 1000436, 1000438, 1000439, 1000440]
+    },
+    {
+      "generic_name": "Bisoprolol",
+      "atc4_code": "C07AB",
+      "atc4_name": "Beta-Blocking Agents, Selective",
+      "smiles": "CC(C)NCC(O)COc1ccc(COCCOC(C)C)cc1",
+      "clinical_cmax_um": 0.2,
+      "en_patterns": ["bisoprolol", "zebeta"],
+      "nl_patterns": ["bisoprolol", "emcor"],
+      "hirid_pharmaids": [1000721, 1000898]
+    },
+    {
+      "generic_name": "Atenolol",
+      "atc4_code": "C07AB",
+      "atc4_name": "Beta-Blocking Agents, Selective",
+      "smiles": "CC(C)NCC(O)COc1ccc(CC(N)=O)cc1",
+      "clinical_cmax_um": 1.5,
+      "en_patterns": ["atenolol", "tenormin"],
+      "nl_patterns": ["atenolol", "tenormin"],
+      "hirid_pharmaids": [1000987, 1000278, 141]
+    },
+    {
+      "generic_name": "Esmolol",
+      "atc4_code": "C07AB",
+      "atc4_name": "Beta-Blocking Agents, Selective",
+      "smiles": "COC(=O)CCc1ccc(OCC(O)CNC(C)C)cc1",
+      "clinical_cmax_um": 3.0,
+      "en_patterns": ["esmolol", "brevibloc"],
+      "nl_patterns": ["esmolol", "brevibloc"],
+      "hirid_pharmaids": [1000346, 1000347]
+    },
+    {
+      "generic_name": "Carvedilol",
+      "atc4_code": "C07AG",
+      "atc4_name": "Alpha and Beta Blocking Agents",
+      "smiles": "COc1ccccc1OCCNCC(O)COc1cccc2[nH]c3ccccc3c12",
+      "clinical_cmax_um": 0.25,
+      "en_patterns": ["carvedilol", "coreg"],
+      "nl_patterns": ["carvedilol", "eucardic"],
+      "hirid_pharmaids": [1000297, 1000298, 1001082]
+    },
+    {
+      "generic_name": "Labetalol",
+      "atc4_code": "C07AG",
+      "atc4_name": "Alpha and Beta Blocking Agents",
+      "smiles": "CC(CCc1ccccc1)NCC(O)c1ccc(O)c(C(N)=O)c1",
+      "clinical_cmax_um": 0.8,
+      "en_patterns": ["labetalol", "trandate"],
+      "nl_patterns": ["labetalol", "trandate"],
+      "hirid_pharmaids": [1000828, 386]
+    },
+    {
+      "generic_name": "Amlodipine",
+      "atc4_code": "C08CA",
+      "atc4_name": "Dihydropyridine Calcium Channel Blockers",
+      "smiles": "CCOC(=O)C1=C(COCCN)NC(C)=C(C(=O)OC)C1c1ccccc1Cl",
+      "clinical_cmax_um": 0.04,
+      "en_patterns": ["amlodipine", "norvasc"],
+      "nl_patterns": ["amlodipine", "norvasc"],
+      "hirid_pharmaids": [1000719, 1000270, 1000271, 1000872, 1000873]
+    },
+    {
+      "generic_name": "Nicardipine",
+      "atc4_code": "C08CA",
+      "atc4_name": "Dihydropyridine Calcium Channel Blockers",
+      "smiles": "COC(=O)C1=C(C)NC(C)=C(C(=O)OCCN(C)Cc2ccccc2)C1c1cccc([N+](=O)[O-])c1",
+      "clinical_cmax_um": 0.25,
+      "en_patterns": ["nicardipine", "cardene"],
+      "nl_patterns": ["nicardipine", "cardene"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Nifedipine",
+      "atc4_code": "C08CA",
+      "atc4_name": "Dihydropyridine Calcium Channel Blockers",
+      "smiles": "COC(=O)C1=C(C)NC(C)=C(C(=O)OC)C1c1ccccc1[N+](=O)[O-]",
+      "clinical_cmax_um": 0.25,
+      "en_patterns": ["nifedipine", "procardia", "adalat"],
+      "nl_patterns": ["nifedipine", "adalat"],
+      "hirid_pharmaids": [1000457, 1000876]
+    },
+    {
+      "generic_name": "Nimodipine",
+      "atc4_code": "C08CA",
+      "atc4_name": "Dihydropyridine Calcium Channel Blockers",
+      "smiles": "COCCOC(=O)C1=C(C)NC(C)=C(C(=O)OC(C)C)C1c1cccc([N+](=O)[O-])c1",
+      "clinical_cmax_um": 0.15,
+      "en_patterns": ["nimodipine", "nimotop"],
+      "nl_patterns": ["nimodipine", "nimotop"],
+      "hirid_pharmaids": [124, 125]
+    },
+    {
+      "generic_name": "Lisinopril",
+      "atc4_code": "C09AA",
+      "atc4_name": "ACE Inhibitors, Plain",
+      "smiles": "NCCCC[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O",
+      "clinical_cmax_um": 0.2,
+      "en_patterns": ["lisinopril", "zestril", "prinivil"],
+      "nl_patterns": ["lisinopril", "zestril"],
+      "hirid_pharmaids": [1000414, 1000415]
+    },
+    {
+      "generic_name": "Enalapril",
+      "atc4_code": "C09AA",
+      "atc4_name": "ACE Inhibitors, Plain",
+      "smiles": "CCOC(=O)[C@H](CCc1ccccc1)N[C@@H](C)C(=O)N1CCC[C@H]1C(=O)O",
+      "clinical_cmax_um": 0.3,
+      "en_patterns": ["enalapril", "enalaprilat", "vasotec"],
+      "nl_patterns": ["enalapril", "renitec"],
+      "hirid_pharmaids": [1000341, 1000342, 1000343]
+    },
+    {
+      "generic_name": "Captopril",
+      "atc4_code": "C09AA",
+      "atc4_name": "ACE Inhibitors, Plain",
+      "smiles": "C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O",
+      "clinical_cmax_um": 1.2,
+      "en_patterns": ["captopril", "capoten"],
+      "nl_patterns": ["captopril", "capoten"],
+      "hirid_pharmaids": [1000293, 1000294, 1000813]
+    },
+    {
+      "generic_name": "Furosemide",
+      "atc4_code": "C03CA",
+      "atc4_name": "High-Ceiling Sulfonamide Loop Diuretics",
+      "smiles": "NS(=O)(=O)c1cc(C(=O)O)c(NCc2ccco2)cc1Cl",
+      "clinical_cmax_um": 12.0,
+      "en_patterns": ["furosemide", "lasix"],
+      "nl_patterns": ["furosemide", "lasix"],
+      "hirid_pharmaids": [1000747, 482, 1000232, 4]
+    },
+    {
+      "generic_name": "Torasemide",
+      "atc4_code": "C03CA",
+      "atc4_name": "High-Ceiling Sulfonamide Loop Diuretics",
+      "smiles": "Cc1cccc(Nc2ccncc2S(=O)(=O)NC(=O)NC(C)C)c1",
+      "clinical_cmax_um": 4.0,
+      "en_patterns": ["torsemide", "torasemide", "demadex"],
+      "nl_patterns": ["torasemide", "torem"],
+      "hirid_pharmaids": [1000986, 1000520, 1000521, 1000522]
+    },
+    {
+      "generic_name": "Bumetanide",
+      "atc4_code": "C03CA",
+      "atc4_name": "High-Ceiling Sulfonamide Loop Diuretics",
+      "smiles": "CCCCNc1cc(C(=O)O)cc(S(N)(=O)=O)c1Oc1ccccc1",
+      "clinical_cmax_um": 0.6,
+      "en_patterns": ["bumetanide", "bumex"],
+      "nl_patterns": ["bumetanide", "burinex"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Propofol",
+      "atc4_code": "N01AX_SED",
+      "atc4_name": "ICU Intravenous Sedatives (Non-Benzodiazepine vs Benzodiazepine)",
+      "smiles": "CC(C)c1cccc(C(C)C)c1O",
+      "clinical_cmax_um": 15.0,
+      "en_patterns": ["propofol", "diprivan"],
+      "nl_patterns": ["propofol", "diprivan"],
+      "hirid_pharmaids": [1000491, 1001050, 1001052, 1001053, 208, 1000691, 1000699]
+    },
+    {
+      "generic_name": "Dexmedetomidine",
+      "atc4_code": "N01AX_SED",
+      "atc4_name": "ICU Intravenous Sedatives (Non-Benzodiazepine vs Benzodiazepine)",
+      "smiles": "Cc1cccc(C)c1[C@H](C)c1c[nH]cn1",
+      "clinical_cmax_um": 0.01,
+      "en_patterns": ["dexmedetomidine", "precedex"],
+      "nl_patterns": ["dexmedetomidine", "dexdor"],
+      "hirid_pharmaids": [1001049, 1000847]
+    },
+    {
+      "generic_name": "Midazolam",
+      "atc4_code": "N01AX_SED",
+      "atc4_name": "ICU Intravenous Sedatives (Non-Benzodiazepine vs Benzodiazepine)",
+      "smiles": "Cc1ncc2n1-c1ccc(Cl)cc1C(c1ccccc1F)=NC2",
+      "clinical_cmax_um": 0.9,
+      "en_patterns": ["midazolam", "versed"],
+      "nl_patterns": ["midazolam", "dormicum"],
+      "hirid_pharmaids": [1000700, 1001051, 1001054, 1000902, 251, 252]
+    },
+    {
+      "generic_name": "Lorazepam",
+      "atc4_code": "N01AX_SED",
+      "atc4_name": "ICU Intravenous Sedatives (Non-Benzodiazepine vs Benzodiazepine)",
+      "smiles": "OC1N=C(c2ccccc2Cl)c2cc(Cl)ccc2NC1=O",
+      "clinical_cmax_um": 0.3,
+      "en_patterns": ["lorazepam", "ativan"],
+      "nl_patterns": ["lorazepam", "temesta"],
+      "hirid_pharmaids": [1000988, 1000239, 1000418]
+    },
+    {
+      "generic_name": "Fentanyl",
+      "atc4_code": "N02A_OPIOID",
+      "atc4_name": "ICU Parenteral Opioid Analgesics",
+      "smiles": "CCC(=O)N(c1ccccc1)C1CCN(CCc2ccccc2)CC1",
+      "clinical_cmax_um": 0.01,
+      "en_patterns": ["fentanyl", "sublimaze"],
+      "nl_patterns": ["fentanyl"],
+      "hirid_pharmaids": [1000251, 1000692, 1000741, 1000621]
+    },
+    {
+      "generic_name": "Morphine",
+      "atc4_code": "N02A_OPIOID",
+      "atc4_name": "ICU Parenteral Opioid Analgesics",
+      "smiles": "CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(O[C@H]3[C@@H](O)C=C4)=C(O)C=C5",
+      "clinical_cmax_um": 0.25,
+      "en_patterns": ["morphine"],
+      "nl_patterns": ["morfine"],
+      "hirid_pharmaids": [1000444, 1000445, 1000446, 1000659, 1000862, 1000932, 1000933, 1000684, 1000716]
+    },
+    {
+      "generic_name": "Hydromorphone",
+      "atc4_code": "N02A_OPIOID",
+      "atc4_name": "ICU Parenteral Opioid Analgesics",
+      "smiles": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@H]3[C@H]1C5",
+      "clinical_cmax_um": 0.08,
+      "en_patterns": ["hydromorphone", "dilaudid"],
+      "nl_patterns": ["hydromorfon"],
+      "hirid_pharmaids": []
+    },
+    {
+      "generic_name": "Haloperidol",
+      "atc4_code": "N05A_DELIRIUM",
+      "atc4_name": "Antipsychotics for Acute Agitation / Delirium",
+      "smiles": "O=C(CCCN1CCC(O)(c2ccc(Cl)cc2)CC1)c1ccc(F)cc1",
+      "clinical_cmax_um": 0.05,
+      "en_patterns": ["haloperidol", "haldol"],
+      "nl_patterns": ["haloperidol", "haldol"],
+      "hirid_pharmaids": [1000370, 1000371, 239]
+    },
+    {
+      "generic_name": "Quetiapine",
+      "atc4_code": "N05A_DELIRIUM",
+      "atc4_name": "Antipsychotics for Acute Agitation / Delirium",
+      "smiles": "OCCOCCN1CCN(C2=Nc3ccccc3Sc3ccccc32)CC1",
+      "clinical_cmax_um": 0.8,
+      "en_patterns": ["quetiapine", "seroquel"],
+      "nl_patterns": ["quetiapine", "seroquel"],
+      "hirid_pharmaids": [1000874, 1000875, 1001094, 1001074]
+    },
+    {
+      "generic_name": "Olanzapine",
+      "atc4_code": "N05A_DELIRIUM",
+      "atc4_name": "Antipsychotics for Acute Agitation / Delirium",
+      "smiles": "Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1",
+      "clinical_cmax_um": 0.12,
+      "en_patterns": ["olanzapine", "zyprexa"],
+      "nl_patterns": ["olanzapine", "zyprexa"],
+      "hirid_pharmaids": [1000595]
+    },
+    {
+      "generic_name": "Levetiracetam",
+      "atc4_code": "N03A_AED",
+      "atc4_name": "Parenteral Antiepileptics",
+      "smiles": "CC[C@@H](C(N)=O)N1CCCC1=O",
+      "clinical_cmax_um": 180.0,
+      "en_patterns": ["levetiracetam", "keppra"],
+      "nl_patterns": ["levetiracetam", "keppra"],
+      "hirid_pharmaids": [1000676, 1000756, 1001175]
+    },
+    {
+      "generic_name": "Phenytoin",
+      "atc4_code": "N03A_AED",
+      "atc4_name": "Parenteral Antiepileptics",
+      "smiles": "O=C1NC(=O)C(c2ccccc2)(c2ccccc2)N1",
+      "clinical_cmax_um": 60.0,
+      "en_patterns": ["phenytoin", "fosphenytoin", "dilantin", "cerebyx"],
+      "nl_patterns": ["fenyto", "diphanto"],
+      "hirid_pharmaids": [1000478, 304, 230]
+    },
+    {
+      "generic_name": "Valproic acid",
+      "atc4_code": "N03A_AED",
+      "atc4_name": "Parenteral Antiepileptics",
+      "smiles": "CCCC(CCC)C(=O)O",
+      "clinical_cmax_um": 500.0,
+      "en_patterns": ["valproic", "valproate", "depakote", "depacon"],
+      "nl_patterns": ["valpro", "depakine", "orfiril"],
+      "hirid_pharmaids": [1000534, 1000533, 1000531]
+    },
+    {
+      "generic_name": "Ciprofloxacin",
+      "atc4_code": "J01MA",
+      "atc4_name": "Fluoroquinolone Antibacterials",
+      "smiles": "O=C(O)c1cn(C2CC2)c2cc(N3CCNCC3)c(F)cc2c1=O",
+      "clinical_cmax_um": 12.0,
+      "en_patterns": ["ciprofloxacin", "cipro"],
+      "nl_patterns": ["ciprofloxacine", "ciproxin"],
+      "hirid_pharmaids": [1000315, 1000893, 176, 1000894]
+    },
+    {
+      "generic_name": "Levofloxacin",
+      "atc4_code": "J01MA",
+      "atc4_name": "Fluoroquinolone Antibacterials",
+      "smiles": "C[C@H]1COc2c(N3CCN(C)CC3)c(F)cc3c(=O)c(C(=O)O)cn1c23",
+      "clinical_cmax_um": 18.0,
+      "en_patterns": ["levofloxacin", "levaquin"],
+      "nl_patterns": ["levofloxacine", "tavanic"],
+      "hirid_pharmaids": [1000407, 1000408]
+    },
+    {
+      "generic_name": "Moxifloxacin",
+      "atc4_code": "J01MA",
+      "atc4_name": "Fluoroquinolone Antibacterials",
+      "smiles": "COc1c(N2C[C@@H]3CCCN[C@@H]3C2)c(F)cc2c(=O)c(C(=O)O)cn(C3CC3)c12",
+      "clinical_cmax_um": 10.0,
+      "en_patterns": ["moxifloxacin", "avelox"],
+      "nl_patterns": ["moxifloxacine", "avelox"],
+      "hirid_pharmaids": [1000854, 1000855]
+    },
+    {
+      "generic_name": "Ceftriaxone",
+      "atc4_code": "J01D_BETALACTAM",
+      "atc4_name": "Anti-Sepsis Empirical Beta-Lactams (3rd/4th-Gen Cephalosporins & Antipseudomonals)",
+      "smiles": "CO/N=C(\\C(=O)N[C@@H]1C(=O)N2C(C(=O)O)=C(CSc3nc(=O)c(O)nn3C)CS[C@H]12)c1csc(N)n1",
+      "clinical_cmax_um": 150.0,
+      "en_patterns": ["ceftriaxone", "rocephin"],
+      "nl_patterns": ["ceftriaxon", "rocephin"],
+      "hirid_pharmaids": [1000304, 1000838, 1000648]
+    },
+    {
+      "generic_name": "Cefepime",
+      "atc4_code": "J01D_BETALACTAM",
+      "atc4_name": "Anti-Sepsis Empirical Beta-Lactams (3rd/4th-Gen Cephalosporins & Antipseudomonals)",
+      "smiles": "CO/N=C(\\C(=O)N[C@@H]1C(=O)N2C(C(=O)[O-])=C(C[N+]3(C)CCCC3)CS[C@H]12)c1csc(N)n1",
+      "clinical_cmax_um": 200.0,
+      "en_patterns": ["cefepime", "maxipime"],
+      "nl_patterns": ["cefepim"],
+      "hirid_pharmaids": [1000300, 1000825, 1000666]
+    },
+    {
+      "generic_name": "Piperacillin",
+      "atc4_code": "J01D_BETALACTAM",
+      "atc4_name": "Anti-Sepsis Empirical Beta-Lactams (3rd/4th-Gen Cephalosporins & Antipseudomonals)",
+      "smiles": "CCN1CCN(C(=O)N[C@@H](C(=O)N[C@@H]2C(=O)N3[C@@H](C(=O)O)C(C)(C)S[C@H]23)c2ccccc2)C(=O)C1=O",
+      "clinical_cmax_um": 250.0,
+      "en_patterns": ["piperacillin", "zosyn"],
+      "nl_patterns": ["piperacilline", "tazocin", "pipcil"],
+      "hirid_pharmaids": [1000483, 405, 1000837]
+    },
+    {
+      "generic_name": "Meropenem",
+      "atc4_code": "J01D_BETALACTAM",
+      "atc4_name": "Anti-Sepsis Empirical Beta-Lactams (3rd/4th-Gen Cephalosporins & Antipseudomonals)",
+      "smiles": "C[C@@H]1[C@H]2[C@@H](C(=O)N2C(C(=O)O)=C1S[C@@H]1CN[C@@H](C(=O)N(C)C)C1)[C@@H](C)O",
+      "clinical_cmax_um": 120.0,
+      "en_patterns": ["meropenem", "merrem"],
+      "nl_patterns": ["meropenem", "meronem"],
+      "hirid_pharmaids": [1001084, 1001086, 1000424, 1000425]
+    },
+    {
+      "generic_name": "Fluconazole",
+      "atc4_code": "J02AC",
+      "atc4_name": "Triazole Antifungals",
+      "smiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "clinical_cmax_um": 30.0,
+      "en_patterns": ["fluconazole", "diflucan"],
+      "nl_patterns": ["fluconazol", "diflucan"],
+      "hirid_pharmaids": [1000354, 1000355, 1000675, 1000353]
+    },
+    {
+      "generic_name": "Voriconazole",
+      "atc4_code": "J02AC",
+      "atc4_name": "Triazole Antifungals",
+      "smiles": "C[C@@H](c1ncncc1F)[C@](O)(Cn1cncn1)c1ccc(F)cc1F",
+      "clinical_cmax_um": 12.0,
+      "en_patterns": ["voriconazole", "vfend"],
+      "nl_patterns": ["voriconazol", "vfend"],
+      "hirid_pharmaids": [1001138, 1001140, 1000661, 1000662, 1000663]
+    },
+    {
+      "generic_name": "Aspirin",
+      "atc4_code": "B01AC",
+      "atc4_name": "Platelet Aggregation Inhibitors (excluding Heparin)",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "clinical_cmax_um": 20.0,
+      "en_patterns": ["aspirin", "acetylsalicylic", "ecotrin"],
+      "nl_patterns": ["acetylsalicylzuur", "carbasalaatcalcium", "ascal"],
+      "hirid_pharmaids": [1000253, 1000255, 1000256, 1000257]
+    },
+    {
+      "generic_name": "Clopidogrel",
+      "atc4_code": "B01AC",
+      "atc4_name": "Platelet Aggregation Inhibitors (excluding Heparin)",
+      "smiles": "COC(=O)[C@H](c1ccccc1Cl)N1CCc2sccc2C1",
+      "clinical_cmax_um": 1.0,
+      "en_patterns": ["clopidogrel", "plavix"],
+      "nl_patterns": ["clopidogrel", "plavix"],
+      "hirid_pharmaids": [1000324]
+    },
+    {
+      "generic_name": "Acetaminophen",
+      "atc4_code": "N02B_ANALGESIC",
+      "atc4_name": "Antipyretic & Non-Opioid Analgesics",
+      "smiles": "CC(=O)Nc1ccc(O)cc1",
+      "clinical_cmax_um": 100.0,
+      "en_patterns": ["acetaminophen", "tylenol", "paracetamol", "ofirmev"],
+      "nl_patterns": ["paracetamol"],
+      "hirid_pharmaids": [275, 1000471, 1000472, 1000473, 1000489, 1000490, 1000683, 1000900, 225]
+    },
+    {
+      "generic_name": "Ketorolac",
+      "atc4_code": "N02B_ANALGESIC",
+      "atc4_name": "Antipyretic & Non-Opioid Analgesics",
+      "smiles": "O=C(c1ccccc1)c1ccc2n1CCC2C(=O)O",
+      "clinical_cmax_um": 10.0,
+      "en_patterns": ["ketorolac", "toradol"],
+      "nl_patterns": ["ketorolac"],
+      "hirid_pharmaids": [1000401]
+    },
+    {
+      "generic_name": "Ibuprofen",
+      "atc4_code": "N02B_ANALGESIC",
+      "atc4_name": "Antipyretic & Non-Opioid Analgesics",
+      "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "clinical_cmax_um": 120.0,
+      "en_patterns": ["ibuprofen", "motrin", "advil"],
+      "nl_patterns": ["ibuprofen", "brufen"],
+      "hirid_pharmaids": [1000883, 1000884, 1000885]
+    },
+    {
+      "generic_name": "Diclofenac",
+      "atc4_code": "N02B_ANALGESIC",
+      "atc4_name": "Antipyretic & Non-Opioid Analgesics",
+      "smiles": "O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl",
+      "clinical_cmax_um": 6.0,
+      "en_patterns": ["diclofenac", "voltaren"],
+      "nl_patterns": ["diclofenac", "voltaren"],
+      "hirid_pharmaids": [1000329, 1000809, 1000859]
+    }
+  ]
+}

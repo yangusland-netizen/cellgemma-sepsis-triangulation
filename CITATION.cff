@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or causal triangulation workflow, please cite it as below."
+title: "Triangulating single cell perturbation modeling with preregistered target trial emulations for sepsis drug repurposing"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: "Apache-2.0"
+authors:
+  - family-names: "Yang"
+    given-names: "Tao"
+identifiers:
+  - type: url
+    value: "https://osf.io/5vxft"
+    description: "Open Science Framework timestamped preregistration"

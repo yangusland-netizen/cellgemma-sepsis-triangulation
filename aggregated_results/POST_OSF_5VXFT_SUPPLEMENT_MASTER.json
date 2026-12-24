@@ -1,0 +1,932 @@
+{
+  "analysis_governance_tag": "POST_OSF_EXPLORATORY_SUPPLEMENT_TO_5VXFT",
+  "osf_preregistration_url": "https://osf.io/5vxft",
+  "primary_master_results_untouched": true,
+  "module_1_schuemie_empirical_calibration": {
+    "null_distributions_fitted": {
+      "full_3_negative_controls_NC1_NC2_NC3": {
+        "mu_null": 0.3314,
+        "sigma_null": 0.0002
+      },
+      "clean_2_negative_controls_NC2_NC3": {
+        "mu_null": 0.2761,
+        "sigma_null": 0.0007
+      },
+      "conservative_zero_mean_clean_NC2_NC3": {
+        "mu_null": 0.0,
+        "sigma_null": 0.1188
+      },
+      "ultra_conservative_zero_mean_all_NC1_3": {
+        "mu_null": 0.0,
+        "sigma_null": 0.2653
+      }
+    },
+    "calibrated_table": [
+      {
+        "osf_tier": "Tier1_Primary_P1",
+        "drug_a": "Morphine",
+        "drug_b": "Fentanyl",
+        "delta_prs": 1.08616,
+        "raw_pooled_hr": 1.5809,
+        "raw_p": 0.442934,
+        "cal_full3nc_hr": 1.1349,
+        "cal_full3nc_p": 0.83208,
+        "cal_clean2nc_hr": 1.1995,
+        "cal_clean2nc_p": 0.760571,
+        "cal_zeromean_clean_hr": 1.5809,
+        "cal_zeromean_clean_ci95": "0.4795-5.2123",
+        "cal_zeromean_clean_p": 0.451791,
+        "cal_zeromean_all3nc_p": 0.483266,
+        "holm_p_zeromean_clean": 0.451791,
+        "holm_p_clean2nc": 1.0
+      },
+      {
+        "osf_tier": "Tier1_Primary_P2",
+        "drug_a": "Cefepime",
+        "drug_b": "Ceftriaxone",
+        "delta_prs": 0.56041,
+        "raw_pooled_hr": 1.494,
+        "raw_p": 0.041704,
+        "cal_full3nc_hr": 1.0726,
+        "cal_full3nc_p": 0.722327,
+        "cal_clean2nc_hr": 1.1336,
+        "cal_clean2nc_p": 0.524718,
+        "cal_zeromean_clean_hr": 1.494,
+        "cal_zeromean_clean_ci95": "0.9516-2.3455",
+        "cal_zeromean_clean_p": 0.08107,
+        "cal_zeromean_all3nc_p": 0.224518,
+        "holm_p_zeromean_clean": 0.16214,
+        "holm_p_clean2nc": 1.0
+      },
+      {
+        "osf_tier": "Tier1_Primary_P3",
+        "drug_a": "Propofol",
+        "drug_b": "Midazolam",
+        "delta_prs": 0.80529,
+        "raw_pooled_hr": 0.6864,
+        "raw_p": 0.002776,
+        "cal_full3nc_hr": 0.4928,
+        "cal_full3nc_p": 0.0,
+        "cal_clean2nc_hr": 0.5208,
+        "cal_clean2nc_p": 0.0,
+        "cal_zeromean_clean_hr": 0.6864,
+        "cal_zeromean_clean_ci95": "0.489-0.9635",
+        "cal_zeromean_clean_p": 0.029617,
+        "cal_zeromean_all3nc_p": 0.200004,
+        "holm_p_zeromean_clean": 0.088851,
+        "holm_p_clean2nc": 0.0
+      },
+      {
+        "osf_tier": "Tier2A_TriangularReplication_S1",
+        "drug_a": "Hydromorphone",
+        "drug_b": "Fentanyl",
+        "delta_prs": 1.02224,
+        "raw_pooled_hr": 0.8355,
+        "raw_p": 0.059169,
+        "cal_full3nc_hr": 0.5998,
+        "cal_full3nc_p": 0.0,
+        "cal_clean2nc_hr": 0.6339,
+        "cal_clean2nc_p": 2e-06,
+        "cal_zeromean_clean_hr": 0.8355,
+        "cal_zeromean_clean_ci95": "0.6199-1.126",
+        "cal_zeromean_clean_p": 0.237794,
+        "cal_zeromean_all3nc_p": 0.523766,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier2A_TriangularReplication_S2",
+        "drug_a": "Lorazepam",
+        "drug_b": "Midazolam",
+        "delta_prs": 1.25879,
+        "raw_pooled_hr": 0.494,
+        "raw_p": 0.056792,
+        "cal_full3nc_hr": 0.3546,
+        "cal_full3nc_p": 0.00511,
+        "cal_clean2nc_hr": 0.3748,
+        "cal_clean2nc_p": 0.008036,
+        "cal_zeromean_clean_hr": 0.494,
+        "cal_zeromean_clean_ci95": "0.2306-1.0585",
+        "cal_zeromean_clean_p": 0.069704,
+        "cal_zeromean_all3nc_p": 0.121545,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier2B_SecondaryModerate_S3",
+        "drug_a": "Cefepime",
+        "drug_b": "Piperacillin",
+        "delta_prs": 0.43644,
+        "raw_pooled_hr": 1.3662,
+        "raw_p": 1.6e-05,
+        "cal_full3nc_hr": 0.9808,
+        "cal_full3nc_p": 0.788777,
+        "cal_clean2nc_hr": 1.0366,
+        "cal_clean2nc_p": 0.619128,
+        "cal_zeromean_clean_hr": 1.3662,
+        "cal_zeromean_clean_ci95": "1.0403-1.7942",
+        "cal_zeromean_clean_p": 0.024835,
+        "cal_zeromean_all3nc_p": 0.256517,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier2B_SecondaryModerate_S4",
+        "drug_a": "Simvastatin",
+        "drug_b": "Atorvastatin",
+        "delta_prs": 0.36851,
+        "raw_pooled_hr": 1.1445,
+        "raw_p": 0.135992,
+        "cal_full3nc_hr": 0.8216,
+        "cal_full3nc_p": 0.030017,
+        "cal_clean2nc_hr": 0.8684,
+        "cal_clean2nc_p": 0.1191,
+        "cal_zeromean_clean_hr": 1.1445,
+        "cal_zeromean_clean_ci95": "0.8541-1.5337",
+        "cal_zeromean_clean_p": 0.366093,
+        "cal_zeromean_all3nc_p": 0.630198,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier2B_SecondaryModerate_S5",
+        "drug_a": "Hydrocortisone",
+        "drug_b": "Prednisolone",
+        "delta_prs": 0.20777,
+        "raw_pooled_hr": 1.1535,
+        "raw_p": 0.327035,
+        "cal_full3nc_hr": 0.8281,
+        "cal_full3nc_p": 0.195606,
+        "cal_clean2nc_hr": 0.8752,
+        "cal_clean2nc_p": 0.36048,
+        "cal_zeromean_clean_hr": 1.1535,
+        "cal_zeromean_clean_ci95": "0.798-1.6674",
+        "cal_zeromean_clean_p": 0.447503,
+        "cal_zeromean_all3nc_p": 0.63711,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier3_NegativeControl_NC1",
+        "drug_a": "Morphine",
+        "drug_b": "Hydromorphone",
+        "delta_prs": 0.06392,
+        "raw_pooled_hr": 1.4184,
+        "raw_p": 0.000565,
+        "cal_full3nc_hr": 1.0183,
+        "cal_full3nc_p": 0.858168,
+        "cal_clean2nc_hr": 1.0762,
+        "cal_clean2nc_p": 0.468729,
+        "cal_zeromean_clean_hr": 1.4184,
+        "cal_zeromean_clean_ci95": "1.0444-1.9262",
+        "cal_zeromean_clean_p": 0.025189,
+        "cal_zeromean_all3nc_p": 0.218463,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier3_NegativeControl_NC2",
+        "drug_a": "Captopril",
+        "drug_b": "Lisinopril",
+        "delta_prs": 0.02434,
+        "raw_pooled_hr": 1.3098,
+        "raw_p": 0.245899,
+        "cal_full3nc_hr": 0.9403,
+        "cal_full3nc_p": 0.791298,
+        "cal_clean2nc_hr": 0.9938,
+        "cal_clean2nc_p": 0.978733,
+        "cal_zeromean_clean_hr": 1.3098,
+        "cal_zeromean_clean_ci95": "0.7851-2.1851",
+        "cal_zeromean_clean_p": 0.30135,
+        "cal_zeromean_all3nc_p": 0.444307,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      },
+      {
+        "osf_tier": "Tier3_NegativeControl_NC3",
+        "drug_a": "Hydrocortisone",
+        "drug_b": "Dexamethasone",
+        "delta_prs": 0.01268,
+        "raw_pooled_hr": 1.3293,
+        "raw_p": 0.298183,
+        "cal_full3nc_hr": 0.9543,
+        "cal_full3nc_p": 0.864281,
+        "cal_clean2nc_hr": 1.0086,
+        "cal_clean2nc_p": 0.974983,
+        "cal_zeromean_clean_hr": 1.3293,
+        "cal_zeromean_clean_ci95": "0.7409-2.385",
+        "cal_zeromean_clean_p": 0.339847,
+        "cal_zeromean_all3nc_p": 0.455101,
+        "holm_p_zeromean_clean": NaN,
+        "holm_p_clean2nc": NaN
+      }
+    ]
+  },
+  "module_2_p3_propofol_midazolam_deep_sensitivity": [
+    {
+      "analysis_label": "S-P3.1_Confirmed_Ventilated_or_Sustained_Sedation",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 4,
+      "total_initiators_a": 6863,
+      "total_initiators_b": 2073,
+      "max_post_smd": 0.107,
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.6886,
+        "ci95_low": 0.5542,
+        "ci95_high": 0.8555,
+        "p_value": 0.0007535242642116025,
+        "I2_pct": 67.5,
+        "Q_p_value": 0.026262107037230642,
+        "e_value_point": 1.912,
+        "e_value_ci": 1.471
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 3928,
+          "n_b": 391,
+          "hr": 0.6326,
+          "ci95": [
+            0.5201,
+            0.7694
+          ],
+          "p": 0.0,
+          "rd28": -0.0827,
+          "smd_post": 0.107
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 1146,
+          "n_b": 718,
+          "hr": 0.5942,
+          "ci95": [
+            0.4561,
+            0.774
+          ],
+          "p": 0.00011,
+          "rd28": -0.1543,
+          "smd_post": 0.001
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 119,
+          "n_b": 63,
+          "hr": 0.6009,
+          "ci95": [
+            0.3129,
+            1.1541
+          ],
+          "p": 0.12611,
+          "rd28": -0.1213,
+          "smd_post": 0.011
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1670,
+          "n_b": 901,
+          "hr": 0.857,
+          "ci95": [
+            0.7391,
+            0.9936
+          ],
+          "p": 0.04084,
+          "rd28": -0.0432,
+          "smd_post": 0.0
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 4,
+      "total_initiators_a": 4227,
+      "total_initiators_b": 2541,
+      "max_post_smd": 0.011,
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.7378,
+        "ci95_low": 0.5919,
+        "ci95_high": 0.9196,
+        "p_value": 0.006820868027646032,
+        "I2_pct": 64.3,
+        "Q_p_value": 0.03856293253051568,
+        "e_value_point": 1.772,
+        "e_value_ci": 1.312
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 1050,
+          "n_b": 194,
+          "hr": 0.7393,
+          "ci95": [
+            0.5687,
+            0.9611
+          ],
+          "p": 0.02402,
+          "rd28": -0.0723,
+          "smd_post": 0.002
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 1230,
+          "n_b": 917,
+          "hr": 0.606,
+          "ci95": [
+            0.47,
+            0.7812
+          ],
+          "p": 0.00011,
+          "rd28": -0.1471,
+          "smd_post": 0.001
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 119,
+          "n_b": 63,
+          "hr": 0.6009,
+          "ci95": [
+            0.3129,
+            1.1541
+          ],
+          "p": 0.12611,
+          "rd28": -0.1213,
+          "smd_post": 0.011
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1828,
+          "n_b": 1367,
+          "hr": 0.8955,
+          "ci95": [
+            0.783,
+            1.024
+          ],
+          "p": 0.10673,
+          "rd28": -0.0311,
+          "smd_post": 0.0
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.2b_Unplanned_Emergency_AND_Sustained_Ventilated",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 4,
+      "total_initiators_a": 3806,
+      "total_initiators_b": 1814,
+      "max_post_smd": 0.011,
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.742,
+        "ci95_low": 0.603,
+        "ci95_high": 0.913,
+        "p_value": 0.004800922040860911,
+        "I2_pct": 55.4,
+        "Q_p_value": 0.08110529570108715,
+        "e_value_point": 1.761,
+        "e_value_ci": 1.328
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 998,
+          "n_b": 171,
+          "hr": 0.7897,
+          "ci95": [
+            0.5974,
+            1.0437
+          ],
+          "p": 0.09708,
+          "rd28": -0.0566,
+          "smd_post": 0.002
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 1146,
+          "n_b": 718,
+          "hr": 0.5942,
+          "ci95": [
+            0.4561,
+            0.774
+          ],
+          "p": 0.00011,
+          "rd28": -0.1543,
+          "smd_post": 0.001
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 119,
+          "n_b": 63,
+          "hr": 0.6009,
+          "ci95": [
+            0.3129,
+            1.1541
+          ],
+          "p": 0.12611,
+          "rd28": -0.1213,
+          "smd_post": 0.011
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1543,
+          "n_b": 862,
+          "hr": 0.8707,
+          "ci95": [
+            0.7489,
+            1.0124
+          ],
+          "p": 0.07185,
+          "rd28": -0.0391,
+          "smd_post": 0.001
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 4,
+      "total_initiators_a": 5108,
+      "total_initiators_b": 1707,
+      "max_post_smd": 0.115,
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.6831,
+        "ci95_low": 0.553,
+        "ci95_high": 0.8439,
+        "p_value": 0.00041048798133691555,
+        "I2_pct": 61.1,
+        "Q_p_value": 0.05212271929953782,
+        "e_value_point": 1.928,
+        "e_value_ci": 1.499
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 3508,
+          "n_b": 373,
+          "hr": 0.6716,
+          "ci95": [
+            0.5501,
+            0.82
+          ],
+          "p": 9e-05,
+          "rd28": -0.0713,
+          "smd_post": 0.109
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 639,
+          "n_b": 556,
+          "hr": 0.545,
+          "ci95": [
+            0.4118,
+            0.7214
+          ],
+          "p": 2e-05,
+          "rd28": -0.2124,
+          "smd_post": 0.001
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 80,
+          "n_b": 32,
+          "hr": 0.5836,
+          "ci95": [
+            0.2633,
+            1.2934
+          ],
+          "p": 0.1847,
+          "rd28": -0.1268,
+          "smd_post": 0.115
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 881,
+          "n_b": 746,
+          "hr": 0.8353,
+          "ci95": [
+            0.7098,
+            0.9831
+          ],
+          "p": 0.03033,
+          "rd28": -0.0542,
+          "smd_post": 0.0
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.3b_Non_Shock_Sepsis_Baseline_Vasopressor_No",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 4,
+      "total_initiators_a": 2589,
+      "total_initiators_b": 1125,
+      "max_post_smd": 0.158,
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.5652,
+        "ci95_low": 0.2476,
+        "ci95_high": 1.2902,
+        "p_value": 0.1754307426313979,
+        "I2_pct": 87.8,
+        "Q_p_value": 1.8174013261984534e-05,
+        "e_value_point": 2.329,
+        "e_value_ci": 1.0
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 862,
+          "n_b": 57,
+          "hr": 0.2117,
+          "ci95": [
+            0.1237,
+            0.3622
+          ],
+          "p": 0.0,
+          "rd28": -0.25,
+          "smd_post": 0.069
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 591,
+          "n_b": 361,
+          "hr": 0.9212,
+          "ci95": [
+            0.4934,
+            1.72
+          ],
+          "p": 0.79666,
+          "rd28": -0.0189,
+          "smd_post": 0.0
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 39,
+          "n_b": 31,
+          "hr": 0.5448,
+          "ci95": [
+            0.081,
+            3.6659
+          ],
+          "p": 0.53234,
+          "rd28": -0.1054,
+          "smd_post": 0.158
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1097,
+          "n_b": 676,
+          "hr": 0.9093,
+          "ci95": [
+            0.7267,
+            1.1379
+          ],
+          "p": 0.40605,
+          "rd28": -0.0247,
+          "smd_post": 0.001
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.4a_Pulmonary_Pneumonia_Sepsis",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 1,
+      "total_initiators_a": 1597,
+      "total_initiators_b": 983,
+      "max_post_smd": 0.0,
+      "meta": {
+        "n_cohorts": 1,
+        "pooled_hr": 0.8641,
+        "ci95_low": 0.7455,
+        "ci95_high": 1.0017,
+        "p_value": 0.05261111614397418,
+        "I2_pct": 0.0,
+        "Q_p_value": 1.0,
+        "e_value_point": 1.45,
+        "e_value_ci": 1.0
+      },
+      "per_cohort": [
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1597,
+          "n_b": 983,
+          "hr": 0.8641,
+          "ci95": [
+            0.7455,
+            1.0017
+          ],
+          "p": 0.05261,
+          "rd28": -0.0414,
+          "smd_post": 0.0
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.4b_Non_Pulmonary_Extrathoracic_Sepsis",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 2,
+      "total_initiators_a": 468,
+      "total_initiators_b": 494,
+      "max_post_smd": 0.018,
+      "meta": {
+        "n_cohorts": 2,
+        "pooled_hr": 0.7383,
+        "ci95_low": 0.4999,
+        "ci95_high": 1.0905,
+        "p_value": 0.12730230706337986,
+        "I2_pct": 26.3,
+        "Q_p_value": 0.24408394754869833,
+        "e_value_point": 1.771,
+        "e_value_ci": 1.0
+      },
+      "per_cohort": [
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 87,
+          "n_b": 55,
+          "hr": 0.5199,
+          "ci95": [
+            0.2535,
+            1.0664
+          ],
+          "p": 0.07431,
+          "rd28": -0.1481,
+          "smd_post": 0.018
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 381,
+          "n_b": 439,
+          "hr": 0.8265,
+          "ci95": [
+            0.6098,
+            1.1203
+          ],
+          "p": 0.21945,
+          "rd28": -0.0478,
+          "smd_post": 0.001
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 3,
+      "total_initiators_a": 3317,
+      "total_initiators_b": 2341,
+      "max_post_smd": 0.093,
+      "meta": {
+        "n_cohorts": 3,
+        "pooled_hr": 0.6579,
+        "ci95_low": 0.4923,
+        "ci95_high": 0.8793,
+        "p_value": 0.00467286527737909,
+        "I2_pct": 71.3,
+        "Q_p_value": 0.030693145058459992,
+        "e_value_point": 2.006,
+        "e_value_ci": 1.412
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 2238,
+          "n_b": 345,
+          "hr": 0.5429,
+          "ci95": [
+            0.4062,
+            0.7257
+          ],
+          "p": 4e-05,
+          "rd28": -0.0872,
+          "smd_post": 0.093
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 572,
+          "n_b": 789,
+          "hr": 0.5929,
+          "ci95": [
+            0.4227,
+            0.8317
+          ],
+          "p": 0.00247,
+          "rd28": -0.1465,
+          "smd_post": 0.0
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 507,
+          "n_b": 1207,
+          "hr": 0.8309,
+          "ci95": [
+            0.6866,
+            1.0056
+          ],
+          "p": 0.05706,
+          "rd28": -0.0538,
+          "smd_post": 0.001
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.5b_High_24h_Dose_Propofol_vs_Midazolam",
+      "drug_a": "Propofol",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 3,
+      "total_initiators_a": 3288,
+      "total_initiators_b": 2353,
+      "max_post_smd": 0.019,
+      "meta": {
+        "n_cohorts": 3,
+        "pooled_hr": 0.6403,
+        "ci95_low": 0.512,
+        "ci95_high": 0.8008,
+        "p_value": 9.359167214340047e-05,
+        "I2_pct": 63.2,
+        "Q_p_value": 0.06613986945617434,
+        "e_value_point": 2.062,
+        "e_value_ci": 1.607
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 2131,
+          "n_b": 398,
+          "hr": 0.5859,
+          "ci95": [
+            0.4826,
+            0.7113
+          ],
+          "p": 0.0,
+          "rd28": -0.1124,
+          "smd_post": 0.019
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 656,
+          "n_b": 767,
+          "hr": 0.5464,
+          "ci95": [
+            0.3987,
+            0.7487
+          ],
+          "p": 0.00017,
+          "rd28": -0.1737,
+          "smd_post": 0.001
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 501,
+          "n_b": 1188,
+          "hr": 0.7888,
+          "ci95": [
+            0.6374,
+            0.9761
+          ],
+          "p": 0.02906,
+          "rd28": -0.0649,
+          "smd_post": 0.002
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.6a_Sedative_Triangle_Dexmedetomidine_vs_Midazolam_dPRS_0.691",
+      "drug_a": "Dexmedetomidine",
+      "drug_b": "Midazolam",
+      "weight_scheme": "overlap",
+      "n_cohorts": 2,
+      "total_initiators_a": 376,
+      "total_initiators_b": 1881,
+      "max_post_smd": 0.083,
+      "meta": {
+        "n_cohorts": 2,
+        "pooled_hr": 0.8749,
+        "ci95_low": 0.7027,
+        "ci95_high": 1.0894,
+        "p_value": 0.23224236833984602,
+        "I2_pct": 0.0,
+        "Q_p_value": 0.6461823471876003,
+        "e_value_point": 1.423,
+        "e_value_ci": 1.0
+      },
+      "per_cohort": [
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 60,
+          "n_b": 78,
+          "hr": 0.7166,
+          "ci95": [
+            0.2972,
+            1.7279
+          ],
+          "p": 0.458,
+          "rd28": -0.088,
+          "smd_post": 0.083
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 316,
+          "n_b": 1803,
+          "hr": 0.8866,
+          "ci95": [
+            0.707,
+            1.1118
+          ],
+          "p": 0.29713,
+          "rd28": -0.0323,
+          "smd_post": 0.001
+        }
+      ]
+    },
+    {
+      "analysis_label": "S-P3.6b_MENDS2_RCT_Benchmark_Propofol_vs_Dexmedetomidine_dPRS_0.114",
+      "drug_a": "Propofol",
+      "drug_b": "Dexmedetomidine",
+      "weight_scheme": "overlap",
+      "n_cohorts": 2,
+      "total_initiators_a": 2502,
+      "total_initiators_b": 347,
+      "max_post_smd": 0.082,
+      "meta": {
+        "n_cohorts": 2,
+        "pooled_hr": 0.9632,
+        "ci95_low": 0.779,
+        "ci95_high": 1.1909,
+        "p_value": 0.7290364170480272,
+        "I2_pct": 0.0,
+        "Q_p_value": 0.6376007096017076,
+        "e_value_point": 1.191,
+        "e_value_ci": 1.0
+      },
+      "per_cohort": [
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 132,
+          "n_b": 51,
+          "hr": 1.1514,
+          "ci95": [
+            0.5319,
+            2.4925
+          ],
+          "p": 0.72053,
+          "rd28": 0.0359,
+          "smd_post": 0.082
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 2370,
+          "n_b": 296,
+          "hr": 0.9493,
+          "ci95": [
+            0.7613,
+            1.1837
+          ],
+          "p": 0.64372,
+          "rd28": -0.0142,
+          "smd_post": 0.001
+        }
+      ]
+    }
+  ],
+  "module_3_continuous_micro_macro_calibration": {
+    "all_11_locked_trials_including_palliative_opioid_and_abx_escalation": {
+      "n_pairs": 11,
+      "spearman_r_delta_prs_vs_log_hr": -0.2545,
+      "spearman_p": 0.45
+    },
+    "non_antibiotic_non_palliative_host_support_trials_7_pairs": {
+      "n_pairs": 7,
+      "included_tiers": [
+        "Tier1_Primary_P3",
+        "Tier2A_TriangularReplication_S1",
+        "Tier2A_TriangularReplication_S2",
+        "Tier2B_SecondaryModerate_S4",
+        "Tier2B_SecondaryModerate_S5",
+        "Tier3_NegativeControl_NC2",
+        "Tier3_NegativeControl_NC3"
+      ],
+      "spearman_r_delta_prs_vs_log_hr": -0.9643,
+      "spearman_p": 0.0005,
+      "pearson_r_delta_prs_vs_log_hr": -0.9434,
+      "pearson_p": 0.0014
+    }
+  }
+}

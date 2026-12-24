@@ -1,0 +1,1058 @@
+{
+  "provenance": {
+    "python_version": "3.11.18",
+    "duckdb_version": "2.0.1",
+    "torch_version": "2.6.0+cu124",
+    "statsmodels_version": "0.15.0",
+    "scikit_learn_version": "1.9.1",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.3.3",
+    "cellgemma_config_sha256": "5a5168fb3b261feb3af004084ee1f9335a113bbb3eaa065ba6abc6fdb73f595d",
+    "cellgemma_parse_decoder_sha256": "21a9658494ba5dc48093015bfd5d9c074d3f593dc20f2e4d4559370f8a27b038"
+  },
+  "pbmc_calibration_audit": {
+    "total_openproblems_myeloid_compounds": 144,
+    "n_train_cached_myeloid": 48,
+    "n_val_unseen_cached_myeloid": 16,
+    "selection_rule": "Deterministic 80/20 unseen-compound split (seed=42) across 146 OpenProblems small molecules in primary Myeloid cells, capped at --max-samples 64 (first 48 train + 16 held-out unseen validation compounds) during Stage-1 RTX 4090 caching.",
+    "per_compound_16_unseen": [
+      {
+        "sample_idx": 145,
+        "drug_name": "5-(9-Isopropyl-8-methyl-2-morpholino-9H-purin-6-yl)pyrimidin-2-amine",
+        "residual_pearson_r": 0.03902,
+        "raw_pearson_zeroshot": 0.11511,
+        "raw_pearson_meanshift": 0.37008,
+        "raw_pearson_calibrated": 0.37121,
+        "cal_minus_ms_gain": 0.001133,
+        "n_emitted_tokens": 389
+      },
+      {
+        "sample_idx": 147,
+        "drug_name": "ABT737",
+        "residual_pearson_r": 0.06238,
+        "raw_pearson_zeroshot": 0.06534,
+        "raw_pearson_meanshift": 0.16901,
+        "raw_pearson_calibrated": 0.172,
+        "cal_minus_ms_gain": 0.002986,
+        "n_emitted_tokens": 475
+      },
+      {
+        "sample_idx": 148,
+        "drug_name": "AMD-070 (hydrochloride)",
+        "residual_pearson_r": 0.11379,
+        "raw_pearson_zeroshot": 0.33225,
+        "raw_pearson_meanshift": 0.40848,
+        "raw_pearson_calibrated": 0.41081,
+        "cal_minus_ms_gain": 0.002332,
+        "n_emitted_tokens": 95
+      },
+      {
+        "sample_idx": 149,
+        "drug_name": "AT 7867",
+        "residual_pearson_r": 0.07888,
+        "raw_pearson_zeroshot": 0.17638,
+        "raw_pearson_meanshift": 0.34236,
+        "raw_pearson_calibrated": 0.3465,
+        "cal_minus_ms_gain": 0.004139,
+        "n_emitted_tokens": 474
+      },
+      {
+        "sample_idx": 168,
+        "drug_name": "Belinostat",
+        "residual_pearson_r": -0.04657,
+        "raw_pearson_zeroshot": 0.02381,
+        "raw_pearson_meanshift": 0.43515,
+        "raw_pearson_calibrated": 0.43081,
+        "cal_minus_ms_gain": -0.004342,
+        "n_emitted_tokens": 474
+      },
+      {
+        "sample_idx": 169,
+        "drug_name": "Bosutinib",
+        "residual_pearson_r": -0.02672,
+        "raw_pearson_zeroshot": 0.03932,
+        "raw_pearson_meanshift": 0.42592,
+        "raw_pearson_calibrated": 0.42345,
+        "cal_minus_ms_gain": -0.002468,
+        "n_emitted_tokens": 486
+      },
+      {
+        "sample_idx": 176,
+        "drug_name": "Cabozantinib",
+        "residual_pearson_r": -0.02343,
+        "raw_pearson_zeroshot": -0.01682,
+        "raw_pearson_meanshift": -0.28304,
+        "raw_pearson_calibrated": -0.27765,
+        "cal_minus_ms_gain": 0.005392,
+        "n_emitted_tokens": 425
+      },
+      {
+        "sample_idx": 180,
+        "drug_name": "Clemastine",
+        "residual_pearson_r": 0.01026,
+        "raw_pearson_zeroshot": 0.0586,
+        "raw_pearson_meanshift": 0.42071,
+        "raw_pearson_calibrated": 0.42,
+        "cal_minus_ms_gain": -0.000714,
+        "n_emitted_tokens": 479
+      },
+      {
+        "sample_idx": 193,
+        "drug_name": "Dovitinib",
+        "residual_pearson_r": -0.02704,
+        "raw_pearson_zeroshot": 0.02247,
+        "raw_pearson_meanshift": 0.15509,
+        "raw_pearson_calibrated": 0.15378,
+        "cal_minus_ms_gain": -0.001317,
+        "n_emitted_tokens": 483
+      },
+      {
+        "sample_idx": 199,
+        "drug_name": "GO-6976",
+        "residual_pearson_r": 0.02524,
+        "raw_pearson_zeroshot": -0.02108,
+        "raw_pearson_meanshift": -0.31135,
+        "raw_pearson_calibrated": -0.30823,
+        "cal_minus_ms_gain": 0.003117,
+        "n_emitted_tokens": 481
+      },
+      {
+        "sample_idx": 209,
+        "drug_name": "IN1451",
+        "residual_pearson_r": 0.10444,
+        "raw_pearson_zeroshot": 0.14946,
+        "raw_pearson_meanshift": 0.31025,
+        "raw_pearson_calibrated": 0.3171,
+        "cal_minus_ms_gain": 0.006851,
+        "n_emitted_tokens": 467
+      },
+      {
+        "sample_idx": 221,
+        "drug_name": "MGCD-265",
+        "residual_pearson_r": -0.05888,
+        "raw_pearson_zeroshot": 0.00782,
+        "raw_pearson_meanshift": 0.3891,
+        "raw_pearson_calibrated": 0.38395,
+        "cal_minus_ms_gain": -0.005144,
+        "n_emitted_tokens": 483
+      },
+      {
+        "sample_idx": 224,
+        "drug_name": "Masitinib",
+        "residual_pearson_r": 0.06562,
+        "raw_pearson_zeroshot": 0.18271,
+        "raw_pearson_meanshift": 0.5812,
+        "raw_pearson_calibrated": 0.58274,
+        "cal_minus_ms_gain": 0.001536,
+        "n_emitted_tokens": 478
+      },
+      {
+        "sample_idx": 230,
+        "drug_name": "Nefazodone",
+        "residual_pearson_r": 0.00649,
+        "raw_pearson_zeroshot": 0.06549,
+        "raw_pearson_meanshift": 0.26895,
+        "raw_pearson_calibrated": 0.26934,
+        "cal_minus_ms_gain": 0.00039,
+        "n_emitted_tokens": 480
+      },
+      {
+        "sample_idx": 233,
+        "drug_name": "OSI-930",
+        "residual_pearson_r": -0.08994,
+        "raw_pearson_zeroshot": -0.03789,
+        "raw_pearson_meanshift": 0.28791,
+        "raw_pearson_calibrated": 0.28048,
+        "cal_minus_ms_gain": -0.007425,
+        "n_emitted_tokens": 487
+      },
+      {
+        "sample_idx": 237,
+        "drug_name": "PF-03814735",
+        "residual_pearson_r": -0.01299,
+        "raw_pearson_zeroshot": 0.0799,
+        "raw_pearson_meanshift": 0.54864,
+        "raw_pearson_calibrated": 0.54551,
+        "cal_minus_ms_gain": -0.003129,
+        "n_emitted_tokens": 479
+      }
+    ],
+    "per_compound_residual_summary": {
+      "mean_r": 0.01378,
+      "median_r": 0.00838,
+      "iqr_r": [
+        -0.0268,
+        0.06319
+      ],
+      "n_positive_of_16": 9,
+      "compound_level_ttest_p": 0.370188,
+      "compound_level_wilcoxon_p": 0.463745,
+      "n_cal_beats_meanshift_of_16": 9
+    },
+    "compound_cluster_bootstrap_2000": {
+      "zeroshot_ci95": [
+        0.0362,
+        0.0941
+      ],
+      "meanshift_ci95": [
+        0.1574,
+        0.3589
+      ],
+      "calibrated_ci95": [
+        0.1584,
+        0.3585
+      ],
+      "calibrated_minus_meanshift_ci95": [
+        -0.001699,
+        0.002425
+      ]
+    },
+    "prs_37_immune_genes_subset": {
+      "n_aligned_genes": 35,
+      "residual_pearson_r": 0.02465,
+      "residual_p_value": 0.5604888200759888
+    },
+    "prs_tnk_normalization_sensitivity": {
+      "preregistered_sum_dprs_propofol_minus_midazolam": 0.8053,
+      "per_gene_mean_tnk_prs_propofol": 0.3471,
+      "per_gene_mean_tnk_prs_midazolam": 0.104,
+      "per_gene_mean_tnk_dprs_propofol_minus_midazolam": 0.2431,
+      "myeloid_only_zero_tnk_dprs_propofol_minus_midazolam": 0.203
+    }
+  },
+  "correlations_and_random_effects_rd28": {
+    "prespecified_all_11_trials": {
+      "n_trials": 11,
+      "trials": [
+        "P1",
+        "P2",
+        "P3",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "NC1",
+        "NC2",
+        "NC3"
+      ],
+      "spearman_rho": -0.2545,
+      "spearman_p": 0.450037,
+      "pearson_r": -0.5943,
+      "pearson_p": 0.053839,
+      "ivw_meta_reg_intercept_loghr": 0.4218,
+      "ivw_meta_reg_intercept_hr": 1.5247,
+      "ivw_meta_reg_slope_per_dprs": -0.6151,
+      "ivw_meta_reg_slope_se": 0.1642,
+      "ivw_meta_reg_slope_p": 0.00459
+    },
+    "all_8_active_trials_P1_to_S5": {
+      "n_trials": 8,
+      "trials": [
+        "P1",
+        "P2",
+        "P3",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "spearman_rho": -0.2619,
+      "spearman_p": 0.530923,
+      "pearson_r": -0.5236,
+      "pearson_p": 0.182885,
+      "ivw_meta_reg_intercept_loghr": 0.4867,
+      "ivw_meta_reg_intercept_hr": 1.627,
+      "ivw_meta_reg_slope_per_dprs": -0.7049,
+      "ivw_meta_reg_slope_se": 0.2498,
+      "ivw_meta_reg_slope_p": 0.030263
+    },
+    "post_osf_7_host_support_trials": {
+      "n_trials": 7,
+      "trials": [
+        "P3",
+        "S1",
+        "S2",
+        "S4",
+        "S5",
+        "NC2",
+        "NC3"
+      ],
+      "spearman_rho": -0.9643,
+      "spearman_p": 0.000454,
+      "pearson_r": -0.9434,
+      "pearson_p": 0.00142,
+      "ivw_meta_reg_intercept_loghr": 0.2936,
+      "ivw_meta_reg_intercept_hr": 1.3412,
+      "ivw_meta_reg_slope_per_dprs": -0.5647,
+      "ivw_meta_reg_slope_se": 0.1425,
+      "ivw_meta_reg_slope_p": 0.010708
+    },
+    "independent_comparators_5_trials_keep_P3_NC3": {
+      "n_trials": 5,
+      "trials": [
+        "P3",
+        "S1",
+        "S4",
+        "NC2",
+        "NC3"
+      ],
+      "spearman_rho": -0.9,
+      "spearman_p": 0.037386,
+      "pearson_r": -0.911,
+      "pearson_p": 0.031449,
+      "ivw_meta_reg_intercept_loghr": 0.2946,
+      "ivw_meta_reg_intercept_hr": 1.3427,
+      "ivw_meta_reg_slope_per_dprs": -0.5487,
+      "ivw_meta_reg_slope_se": 0.1929,
+      "ivw_meta_reg_slope_p": 0.06542
+    },
+    "independent_comparators_5_trials_keep_S2_S5": {
+      "n_trials": 5,
+      "trials": [
+        "S1",
+        "S2",
+        "S4",
+        "S5",
+        "NC2"
+      ],
+      "spearman_rho": -1.0,
+      "spearman_p": 0.0,
+      "pearson_r": -0.9388,
+      "pearson_p": 0.018,
+      "ivw_meta_reg_intercept_loghr": 0.2968,
+      "ivw_meta_reg_intercept_hr": 1.3455,
+      "ivw_meta_reg_slope_per_dprs": -0.4932,
+      "ivw_meta_reg_slope_se": 0.1017,
+      "ivw_meta_reg_slope_p": 0.016735
+    },
+    "per_trial_random_effects_rd28": [
+      {
+        "trial_id": "P1",
+        "atc4_class": "N02A_OPIOID",
+        "comparison": "Morphine vs Fentanyl",
+        "delta_prs": 1.086,
+        "cohorts_k": 4,
+        "initiators_na_nb": "7803 / 11431",
+        "max_raw_smd": 2.248,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.581 (0.491-5.094)",
+        "overlap_p": 0.44293,
+        "overlap_max_smd": 0.047,
+        "ipcw_hr_ci": "1.508 (0.391-5.815)",
+        "ipcw_p": 0.55045,
+        "ipcw_max_smd": 0.23,
+        "rd28_re_pct_ci": "+10.70% (-24.73% to +46.12%)",
+        "rd28_re_p": 0.553976,
+        "rd28_re_i2": 99.9
+      },
+      {
+        "trial_id": "P2",
+        "atc4_class": "J01D_BETALACTAM",
+        "comparison": "Cefepime vs Ceftriaxone",
+        "delta_prs": 0.56,
+        "cohorts_k": 3,
+        "initiators_na_nb": "4372 / 4339",
+        "max_raw_smd": 0.387,
+        "primary_scheme": "ipcw_stabilized",
+        "overlap_hr_ci": "1.455 (1.026-2.064)",
+        "overlap_p": 0.03539,
+        "overlap_max_smd": 0.002,
+        "ipcw_hr_ci": "1.494 (1.015-2.199)",
+        "ipcw_p": 0.0417,
+        "ipcw_max_smd": 0.035,
+        "rd28_re_pct_ci": "+8.65% (+1.38% to +15.93%)",
+        "rd28_re_p": 0.019753,
+        "rd28_re_i2": 90.8
+      },
+      {
+        "trial_id": "P3",
+        "atc4_class": "N01AX_SED",
+        "comparison": "Propofol vs Midazolam",
+        "delta_prs": 0.805,
+        "cohorts_k": 4,
+        "initiators_na_nb": "7697 / 2832",
+        "max_raw_smd": 1.272,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "0.686 (0.536-0.878)",
+        "overlap_p": 0.00278,
+        "overlap_max_smd": 0.085,
+        "ipcw_hr_ci": "0.628 (0.430-0.917)",
+        "ipcw_p": 0.01609,
+        "ipcw_max_smd": 0.385,
+        "rd28_re_pct_ci": "-9.25% (-15.19% to -3.31%)",
+        "rd28_re_p": 0.00229,
+        "rd28_re_i2": 81.9
+      },
+      {
+        "trial_id": "S1",
+        "atc4_class": "N02A_OPIOID",
+        "comparison": "Hydromorphone vs Fentanyl",
+        "delta_prs": 1.022,
+        "cohorts_k": 2,
+        "initiators_na_nb": "1513 / 3978",
+        "max_raw_smd": 0.736,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "0.836 (0.693-1.007)",
+        "overlap_p": 0.05917,
+        "overlap_max_smd": 0.003,
+        "ipcw_hr_ci": "0.850 (0.692-1.045)",
+        "ipcw_p": 0.12342,
+        "ipcw_max_smd": 0.064,
+        "rd28_re_pct_ci": "-4.55% (-8.04% to -1.05%)",
+        "rd28_re_p": 0.010823,
+        "rd28_re_i2": 0.0
+      },
+      {
+        "trial_id": "S2",
+        "atc4_class": "N01AX_SED",
+        "comparison": "Lorazepam vs Midazolam",
+        "delta_prs": 1.259,
+        "cohorts_k": 4,
+        "initiators_na_nb": "2874 / 3859",
+        "max_raw_smd": 1.074,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "0.494 (0.239-1.021)",
+        "overlap_p": 0.05679,
+        "overlap_max_smd": 0.06,
+        "ipcw_hr_ci": "0.525 (0.263-1.049)",
+        "ipcw_p": 0.06824,
+        "ipcw_max_smd": 0.294,
+        "rd28_re_pct_ci": "-17.10% (-38.33% to +4.12%)",
+        "rd28_re_p": 0.1143,
+        "rd28_re_i2": 98.2
+      },
+      {
+        "trial_id": "S3",
+        "atc4_class": "J01D_BETALACTAM",
+        "comparison": "Cefepime vs Piperacillin",
+        "delta_prs": 0.436,
+        "cohorts_k": 3,
+        "initiators_na_nb": "4403 / 5965",
+        "max_raw_smd": 0.517,
+        "primary_scheme": "ipcw_stabilized",
+        "overlap_hr_ci": "1.350 (1.181-1.543)",
+        "overlap_p": 1e-05,
+        "overlap_max_smd": 0.002,
+        "ipcw_hr_ci": "1.366 (1.186-1.574)",
+        "ipcw_p": 2e-05,
+        "ipcw_max_smd": 0.098,
+        "rd28_re_pct_ci": "+6.84% (+3.72% to +9.96%)",
+        "rd28_re_p": 1.7e-05,
+        "rd28_re_i2": 55.6
+      },
+      {
+        "trial_id": "S4",
+        "atc4_class": "C10AA",
+        "comparison": "Simvastatin vs Atorvastatin",
+        "delta_prs": 0.369,
+        "cohorts_k": 2,
+        "initiators_na_nb": "1695 / 2671",
+        "max_raw_smd": 0.271,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.145 (0.958-1.367)",
+        "overlap_p": 0.13599,
+        "overlap_max_smd": 0.003,
+        "ipcw_hr_ci": "1.149 (0.964-1.370)",
+        "ipcw_p": 0.11997,
+        "ipcw_max_smd": 0.032,
+        "rd28_re_pct_ci": "+1.68% (-0.74% to +4.09%)",
+        "rd28_re_p": 0.17307,
+        "rd28_re_i2": 0.0
+      },
+      {
+        "trial_id": "S5",
+        "atc4_class": "H02AB",
+        "comparison": "Hydrocortisone vs Prednisolone",
+        "delta_prs": 0.208,
+        "cohorts_k": 4,
+        "initiators_na_nb": "3380 / 2664",
+        "max_raw_smd": 0.965,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.153 (0.867-1.535)",
+        "overlap_p": 0.32704,
+        "overlap_max_smd": 0.044,
+        "ipcw_hr_ci": "1.121 (0.826-1.520)",
+        "ipcw_p": 0.46392,
+        "ipcw_max_smd": 0.28,
+        "rd28_re_pct_ci": "+3.78% (-4.04% to +11.59%)",
+        "rd28_re_p": 0.343651,
+        "rd28_re_i2": 88.6
+      },
+      {
+        "trial_id": "NC1",
+        "atc4_class": "N02A_OPIOID",
+        "comparison": "Morphine vs Hydromorphone",
+        "delta_prs": 0.064,
+        "cohorts_k": 2,
+        "initiators_na_nb": "2171 / 1613",
+        "max_raw_smd": 0.466,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.418 (1.163-1.730)",
+        "overlap_p": 0.00056,
+        "overlap_max_smd": 0.001,
+        "ipcw_hr_ci": "1.472 (1.186-1.827)",
+        "ipcw_p": 0.00045,
+        "ipcw_max_smd": 0.04,
+        "rd28_re_pct_ci": "+6.94% (+1.30% to +12.57%)",
+        "rd28_re_p": 0.015836,
+        "rd28_re_i2": 57.6
+      },
+      {
+        "trial_id": "NC2",
+        "atc4_class": "C09AA",
+        "comparison": "Captopril vs Lisinopril",
+        "delta_prs": 0.024,
+        "cohorts_k": 2,
+        "initiators_na_nb": "4042 / 580",
+        "max_raw_smd": 0.961,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.310 (0.830-2.066)",
+        "overlap_p": 0.2459,
+        "overlap_max_smd": 0.011,
+        "ipcw_hr_ci": "1.391 (0.912-2.122)",
+        "ipcw_p": 0.1259,
+        "ipcw_max_smd": 0.391,
+        "rd28_re_pct_ci": "+2.12% (-1.02% to +5.26%)",
+        "rd28_re_p": 0.185808,
+        "rd28_re_i2": 27.5
+      },
+      {
+        "trial_id": "NC3",
+        "atc4_class": "H02AB",
+        "comparison": "Hydrocortisone vs Dexamethasone",
+        "delta_prs": 0.013,
+        "cohorts_k": 4,
+        "initiators_na_nb": "3427 / 1000",
+        "max_raw_smd": 1.763,
+        "primary_scheme": "overlap",
+        "overlap_hr_ci": "1.329 (0.778-2.272)",
+        "overlap_p": 0.29818,
+        "overlap_max_smd": 0.064,
+        "ipcw_hr_ci": "1.263 (0.687-2.322)",
+        "ipcw_p": 0.45239,
+        "ipcw_max_smd": 0.223,
+        "rd28_re_pct_ci": "+8.05% (-9.66% to +25.77%)",
+        "rd28_re_p": 0.37289,
+        "rd28_re_i2": 96.3
+      }
+    ]
+  },
+  "p3_deep_causal_diagnostics": {
+    "competing_risk_live_discharge_rd28_re": {
+      "k": 4,
+      "pooled": -0.061,
+      "se_re": 0.0169,
+      "ci95_low": -0.0942,
+      "ci95_high": -0.0278,
+      "p_value": 0.000317,
+      "tau2": 0.000835,
+      "I2_pct": 79.5,
+      "fe_pooled": -0.0652,
+      "fe_ci95_low": -0.078,
+      "fe_ci95_high": -0.0524,
+      "nnt_competing_risk": 16.4,
+      "amsterdam_true_28d_vital_status_rd28": -0.087,
+      "amsterdam_true_28d_nnt": 11.5
+    },
+    "ess_and_initiation_timing": [
+      {
+        "cohort": "AmsterdamUMCdb_v1.0.2",
+        "n_a": 4370,
+        "n_b": 430,
+        "overlap_ess_a": 1714.1,
+        "overlap_ess_b": 414.2,
+        "propofol_init_hours_median_iqr": [
+          -0.02,
+          -0.17,
+          0.03
+        ],
+        "midazolam_init_hours_median_iqr": [
+          0.1,
+          -0.05,
+          2.48
+        ],
+        "frac_initiated_in_minus05_to_0h_propofol": 0.5735,
+        "frac_initiated_in_minus05_to_0h_midazolam": 0.3698
+      },
+      {
+        "cohort": "HiRID_v1.1.1",
+        "n_a": 1230,
+        "n_b": 917,
+        "overlap_ess_a": 1214.1,
+        "overlap_ess_b": 910.8,
+        "propofol_init_hours_median_iqr": [
+          0.3,
+          -0.15,
+          3.69
+        ],
+        "midazolam_init_hours_median_iqr": [
+          2.83,
+          0.4,
+          9.17
+        ],
+        "frac_initiated_in_minus05_to_0h_propofol": 0.3171,
+        "frac_initiated_in_minus05_to_0h_midazolam": 0.145
+      },
+      {
+        "cohort": "MC-MED_v1.0.1",
+        "n_a": 119,
+        "n_b": 63,
+        "overlap_ess_a": 107.2,
+        "overlap_ess_b": 60.3,
+        "propofol_init_hours_median_iqr": [
+          0.72,
+          -0.08,
+          1.8
+        ],
+        "midazolam_init_hours_median_iqr": [
+          1.78,
+          0.33,
+          3.57
+        ],
+        "frac_initiated_in_minus05_to_0h_propofol": 0.3277,
+        "frac_initiated_in_minus05_to_0h_midazolam": 0.1587
+      },
+      {
+        "cohort": "eICU-CRD_v2.0",
+        "n_a": 1978,
+        "n_b": 1422,
+        "overlap_ess_a": 1926.6,
+        "overlap_ess_b": 1401.6,
+        "propofol_init_hours_median_iqr": [
+          2.16,
+          0.52,
+          6.95
+        ],
+        "midazolam_init_hours_median_iqr": [
+          3.23,
+          0.7,
+          10.15
+        ],
+        "frac_initiated_in_minus05_to_0h_propofol": 0.092,
+        "frac_initiated_in_minus05_to_0h_midazolam": 0.0865
+      }
+    ],
+    "strict_post_t0_0_to_24h_washout": {
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.7076,
+        "ci95_low": 0.5636,
+        "ci95_high": 0.8884,
+        "p_value": 0.0028881804069260664,
+        "I2_pct": 65.2,
+        "Q_p_value": 0.034961043783675594,
+        "e_value_point": 1.857,
+        "e_value_ci": 1.39
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_a": 1864,
+          "n_b": 271,
+          "hr": 0.6907,
+          "p": 0.00171
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_a": 838,
+          "n_b": 782,
+          "hr": 0.6397,
+          "p": 0.00195
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_a": 77,
+          "n_b": 52,
+          "hr": 0.3629,
+          "p": 0.01597
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_a": 1778,
+          "n_b": 1285,
+          "hr": 0.8681,
+          "p": 0.04292
+        }
+      ]
+    },
+    "full_cohort_t0_cloned_time_updated_ccw": {
+      "meta": {
+        "n_cohorts": 4,
+        "pooled_hr": 0.8343,
+        "ci95_low": 0.7212,
+        "ci95_high": 0.9651,
+        "p_value": 0.014760340565993957,
+        "I2_pct": 71.5,
+        "Q_p_value": 0.014644560859901179,
+        "e_value_point": 1.523,
+        "e_value_ci": 1.185
+      },
+      "per_cohort": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "n_cloned_at_t0": 3613,
+          "n_adherent_a": 1854,
+          "n_adherent_b": 254,
+          "log_hr": -0.2895673919745453,
+          "se": 0.10348711609369583,
+          "hr": 0.7486,
+          "p": 0.00514
+        },
+        {
+          "cohort": "HiRID_v1.1.1",
+          "n_cloned_at_t0": 6888,
+          "n_adherent_a": 838,
+          "n_adherent_b": 782,
+          "log_hr": -0.3670644965473991,
+          "se": 0.12140207527015533,
+          "hr": 0.6928,
+          "p": 0.0025
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "n_cloned_at_t0": 7345,
+          "n_adherent_a": 75,
+          "n_adherent_b": 51,
+          "log_hr": -0.13225190881871976,
+          "se": 0.08176082679503822,
+          "hr": 0.8761,
+          "p": 0.10576
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "n_cloned_at_t0": 25536,
+          "n_adherent_a": 1777,
+          "n_adherent_b": 1284,
+          "log_hr": -0.04841122432979418,
+          "se": 0.03503223352828715,
+          "hr": 0.9527,
+          "p": 0.167
+        }
+      ]
+    },
+    "mlr_observed_vs_missing_comparison": {
+      "mlr_observed_n_a": 2450,
+      "mlr_observed_n_b": 1276,
+      "mlr_observed_meta": {
+        "n_cohorts": 3,
+        "pooled_hr": 0.8492,
+        "ci95_low": 0.7405,
+        "ci95_high": 0.9738,
+        "p_value": 0.019280500532290468,
+        "I2_pct": 0.0,
+        "Q_p_value": 0.5701278405033274,
+        "e_value_point": 1.486,
+        "e_value_ci": 1.156
+      },
+      "mlr_missing_n_a": 5243,
+      "mlr_missing_n_b": 1555,
+      "mlr_missing_meta": {
+        "n_cohorts": 3,
+        "pooled_hr": 0.6213,
+        "ci95_low": 0.4373,
+        "ci95_high": 0.8827,
+        "p_value": 0.007896190010928228,
+        "I2_pct": 83.4,
+        "Q_p_value": 0.0024439014376665957,
+        "e_value_point": 2.125,
+        "e_value_ci": 1.404
+      }
+    },
+    "hte1_cohort_median_exact_subgroups": [
+      {
+        "cohort": "AmsterdamUMCdb_v1.0.2",
+        "cut_value": 0.496,
+        "n_obs_mlr_total": 1266,
+        "low_na_nb": "536/97",
+        "high_na_nb": "514/119",
+        "low_or": 0.882,
+        "low_ci95": [
+          0.545,
+          1.426
+        ],
+        "high_or": 0.706,
+        "high_ci95": [
+          0.455,
+          1.096
+        ],
+        "log_ror": -0.2227580851812722,
+        "se_log_ror": 0.3322844969625552,
+        "ror": 0.8,
+        "p_int": 0.5026
+      },
+      {
+        "cohort": "MC-MED_v1.0.1",
+        "cut_value": 0.605,
+        "n_obs_mlr_total": 177,
+        "low_na_nb": "61/27",
+        "high_na_nb": "54/35",
+        "low_or": 0.828,
+        "low_ci95": [
+          0.306,
+          2.243
+        ],
+        "high_or": 0.8,
+        "high_ci95": [
+          0.235,
+          2.721
+        ],
+        "log_ror": -0.03459904880733678,
+        "se_log_ror": 0.7958780457836818,
+        "ror": 0.966,
+        "p_int": 0.9653
+      },
+      {
+        "cohort": "eICU-CRD_v2.0",
+        "cut_value": 0.75,
+        "n_obs_mlr_total": 2283,
+        "low_na_nb": "622/503",
+        "high_na_nb": "663/495",
+        "low_or": 1.137,
+        "low_ci95": [
+          0.865,
+          1.495
+        ],
+        "high_or": 0.756,
+        "high_ci95": [
+          0.576,
+          0.994
+        ],
+        "log_ror": -0.4078552313093754,
+        "se_log_ror": 0.19718605553751034,
+        "ror": 0.665,
+        "p_int": 0.0386
+      }
+    ],
+    "mlr_070_formal_interaction": {
+      "within_cohort_binomial_ror_meta": {
+        "n_cohorts": 3,
+        "pooled_hr": 0.7234,
+        "ci95_low": 0.4896,
+        "ci95_high": 1.0688,
+        "p_value": 0.1040038610793299,
+        "I2_pct": 14.4,
+        "Q_p_value": 0.3108557456043455,
+        "e_value_point": 1.812,
+        "e_value_ci": 1.0
+      },
+      "per_cohort_binomial_070": [
+        {
+          "cohort": "AmsterdamUMCdb_v1.0.2",
+          "cut_value": 0.7,
+          "n_obs_mlr_total": 1266,
+          "low_na_nb": "714/125",
+          "high_na_nb": "336/91",
+          "low_or": 0.883,
+          "low_ci95": [
+            0.579,
+            1.347
+          ],
+          "high_or": 0.637,
+          "high_ci95": [
+            0.385,
+            1.056
+          ],
+          "log_ror": -0.326515697172342,
+          "se_log_ror": 0.3352788093246781,
+          "ror": 0.721,
+          "p_int": 0.3301
+        },
+        {
+          "cohort": "MC-MED_v1.0.1",
+          "cut_value": 0.7,
+          "n_obs_mlr_total": 177,
+          "low_na_nb": "74/31",
+          "high_na_nb": "41/31",
+          "low_or": 0.589,
+          "low_ci95": [
+            0.233,
+            1.489
+          ],
+          "high_or": 1.454,
+          "high_ci95": [
+            0.357,
+            5.915
+          ],
+          "log_ror": 0.9036307167320322,
+          "se_log_ror": 0.8466101532201005,
+          "ror": 2.469,
+          "p_int": 0.2858
+        },
+        {
+          "cohort": "eICU-CRD_v2.0",
+          "cut_value": 0.7,
+          "n_obs_mlr_total": 2283,
+          "low_na_nb": "591/477",
+          "high_na_nb": "694/521",
+          "low_or": 1.16,
+          "low_ci95": [
+            0.875,
+            1.537
+          ],
+          "high_or": 0.759,
+          "high_ci95": [
+            0.582,
+            0.99
+          ],
+          "log_ror": -0.4237480007399508,
+          "se_log_ror": 0.1975174060357628,
+          "ror": 0.655,
+          "p_int": 0.0319
+        }
+      ],
+      "between_strata_wald_rhr": 0.8634,
+      "between_strata_wald_rhr_ci95": [
+        0.5914,
+        1.2606
+      ],
+      "between_strata_wald_p": 0.447
+    }
+  },
+  "transcriptomic_mlr_and_quartiles": {
+    "vanish_tx_mlr_vs_srs1_auroc": 0.6164,
+    "vanish_tx_mlr_vs_ms1_spearman_rho": 0.2345,
+    "vanish_tx_mlr_vs_ms1_p": 0.0017365007221884826,
+    "mars_tx_mlr_vs_ms1_spearman_rho": 0.0695,
+    "mars_tx_mlr_vs_ms1_p": 0.1285828425537538,
+    "vanish_steroid_cells": [
+      {
+        "srs": "SRS1",
+        "arm": "Placebo",
+        "deaths": 9,
+        "n": 29,
+        "pct": 31.03
+      },
+      {
+        "srs": "SRS1",
+        "arm": "Hydrocortisone",
+        "deaths": 6,
+        "n": 28,
+        "pct": 21.43
+      },
+      {
+        "srs": "SRS2",
+        "arm": "Placebo",
+        "deaths": 6,
+        "n": 30,
+        "pct": 20.0
+      },
+      {
+        "srs": "SRS2",
+        "arm": "Hydrocortisone",
+        "deaths": 16,
+        "n": 30,
+        "pct": 53.33
+      }
+    ],
+    "mars_hdi_sd": 1.6237,
+    "mars_or_per_unit": 1.229,
+    "mars_or_per_unit_ci95": [
+      1.071,
+      1.409
+    ],
+    "mars_or_per_sd": 1.397,
+    "mars_or_per_sd_ci95": [
+      1.119,
+      1.745
+    ],
+    "mars_p": 0.00319,
+    "mars_quartiles": [
+      {
+        "quartile": "Q1",
+        "deaths": 24,
+        "n": 120,
+        "pct": 20.0
+      },
+      {
+        "quartile": "Q2",
+        "deaths": 21,
+        "n": 120,
+        "pct": 17.5
+      },
+      {
+        "quartile": "Q3",
+        "deaths": 30,
+        "n": 119,
+        "pct": 25.21
+      },
+      {
+        "quartile": "Q4",
+        "deaths": 39,
+        "n": 120,
+        "pct": 32.5
+      }
+    ]
+  },
+  "pairs_gates_and_58drugs": {
+    "n_dictionary_drugs": 58,
+    "n_theoretical_within_atc_pairs": 70,
+    "n_realized_clinical_within_atc_pairs": 63,
+    "tri70_columns": [
+      "atc4_code",
+      "atc4_name",
+      "drug_a_beneficial",
+      "drug_b_comparator",
+      "cmax_um_a",
+      "cmax_um_b",
+      "prs_a",
+      "prs_b",
+      "delta_prs",
+      "cos_rev_a",
+      "cos_rev_b",
+      "mhc2_restoration_a",
+      "mhc2_restoration_b",
+      "alarmin_suppression_a",
+      "alarmin_suppression_b",
+      "tnk_penalty_a",
+      "tnk_penalty_b",
+      "vanish_ms1_r_a",
+      "vanish_ms1_p_a",
+      "mars_mort28d_mwu_p_a",
+      "vanish_ms1_r_b",
+      "mars_mort28d_mwu_p_b",
+      "pooled_n_a",
+      "pooled_n_b",
+      "eicu_nA_nB",
+      "mcmed_nA_nB",
+      "amsterdam_nA_nB",
+      "hirid_nA_nB",
+      "n_cohorts_both_ge_100",
+      "n_cohorts_both_ge_400",
+      "power_hr080",
+      "power_hr075",
+      "unweighted_smd_age",
+      "unweighted_smd_vaso",
+      "unweighted_smd_creatinine",
+      "max_unweighted_core_smd",
+      "meets_week8_power_gate",
+      "prespecified_weight_scheme",
+      "osf_prespecified_tier"
+    ],
+    "pow63_columns": [
+      "atc4_code",
+      "atc4_name",
+      "drug_1",
+      "drug_2",
+      "pooled_n_drug_1",
+      "pooled_n_drug_2",
+      "eicu_n1_n2",
+      "mcmed_n1_n2",
+      "amsterdam_n1_n2",
+      "hirid_n1_n2",
+      "n_cohorts_both_ge_100",
+      "n_cohorts_both_ge_400",
+      "power_pooled_hr080",
+      "power_pooled_hr075",
+      "unweighted_smd_age",
+      "unweighted_smd_vaso",
+      "unweighted_smd_creatinine",
+      "meets_week8_power_gate"
+    ],
+    "nc2_blinded_row": [],
+    "nc3_blinded_row": [],
+    "schuemie_null_distributions": {},
+    "p3_6axis_cohort_details": []
+  }
+}

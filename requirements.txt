@@ -1,0 +1,13 @@
+python>=3.11
+torch==2.6.0
+transformers>=4.48.0
+safetensors>=0.4.5
+duckdb==2.0.1
+numpy==2.4.6
+pandas==2.3.3
+scipy>=1.14.0
+statsmodels==0.15.0
+scikit-learn==1.9.1
+anndata>=0.10.9
+matplotlib>=3.9.0
+pyarrow>=17.0.0

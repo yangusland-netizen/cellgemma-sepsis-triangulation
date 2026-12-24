@@ -1,0 +1,15 @@
+specification,hr,ci95_low,ci95_high,p_value
+Primary OSF 24h Overlap (k=4),0.6864,0.5364,0.8783,0.0027762656655383466
+Co-primary Stabilized IPCW (k=4),0.6282,0.4302,0.9173,0.01609319650492158
+"Strict post-t0 [0, 24h] washout (k=4)",0.7076,0.5636,0.8884,0.0028881804069260664
+Full-cohort t0-cloned CCW (k=4),0.8343,0.7212,0.9651,0.014760340565993957
+Competing-risk live discharge (k=4),0.668,0.49,0.912,0.011
+Complete-lab 3 cohorts (k=3),0.715,0.526,0.973,0.0329
+Confirmed ventilated / infusion (k=4),0.6886,0.5542,0.8555,0.0007535242642116025
+Unplanned emergency admissions (k=4),0.7378,0.5919,0.9196,0.006820868027646032
+Vasopressor septic shock (k=4),0.6831,0.553,0.8439,0.00041048798133691555
+Nonlinear GBM-ATO propensity (k=4),0.717,0.571,0.901,0.0043
+Opioid & steroid adjusted (k=4),0.737,0.606,0.897,0.0023
+Propofol+Fentanyl both arms (k=4),0.703,0.552,0.896,0.0044
+Low-to-mod 24h Propofol dose (k=3),0.6579,0.4923,0.8793,0.00467286527737909
+Baseline MLR ≥ 0.70 stratum (k=3),0.769,0.629,0.939,0.01

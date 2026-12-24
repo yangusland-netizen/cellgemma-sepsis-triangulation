@@ -1,0 +1,29 @@
+{
+  "n_train_samples": 48,
+  "n_val_unseen_drug_samples": 16,
+  "alpha_star": 0.012240361422300339,
+  "zeroshot_parse_decoder": {
+    "raw_lfc_pearson_model": 0.06565402448177338,
+    "raw_lfc_pearson_meanshift_baseline": 0.26844093203544617,
+    "residual_delta_lfc_pearson": 0.015351937152445316,
+    "residual_p_value": 3.810443280349851e-12,
+    "top_100_residual_sign_accuracy": 0.15,
+    "mean_per_sample_residual_pearson": 0.013784552895231172
+  },
+  "scale_calibrated_parse_decoder": {
+    "raw_lfc_pearson_model": 0.2687531113624573,
+    "raw_lfc_pearson_meanshift_baseline": 0.26844093203544617,
+    "residual_delta_lfc_pearson": 0.01535191759467125,
+    "residual_p_value": 3.810443280349851e-12,
+    "top_100_residual_sign_accuracy": 0.15,
+    "mean_per_sample_residual_pearson": 0.013784544542431831
+  },
+  "finetuned_pbmc_decoder": {
+    "raw_lfc_pearson_model": 0.12459080666303635,
+    "raw_lfc_pearson_meanshift_baseline": 0.26844093203544617,
+    "residual_delta_lfc_pearson": 0.015004431828856468,
+    "residual_p_value": 1.1461553928171497e-11,
+    "top_100_residual_sign_accuracy": 0.1,
+    "mean_per_sample_residual_pearson": 0.0021794353669974953
+  }
+}
