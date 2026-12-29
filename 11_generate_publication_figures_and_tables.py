@@ -5,8 +5,14 @@ Generate Nature Portfolio (npj Digital Medicine) publication-ready multi-panel f
 (Figures 1 to 4 in editable PDF, editable SVG, 600 DPI TIFF, and 600 DPI PNG),
 alignment QA manifests, source-data CSVs, Table 1, and complete 15-feature Table S5.
 
-All curves, distributions, forest intervals, and balance metrics are computed directly
-from local empirical outputs with zero synthetic/demo data and neutral cohort descriptions.
+Strictly complies with npj Digital Medicine Submission Guidelines (Pages 20-29):
+  - Minimum line width >= 1.0 pt across all axes, ticks, error bars, and strokes.
+  - Zero bar charts without individual data points: Figure 1b & Figure 2b use
+    dot-and-confidence-interval plots (with all n = 16 compound points overlaid in 1b).
+  - Strictly colorblind-safe Okabe-Ito Blue/Navy vs Vermilion/Amber (zero red-green pairing).
+  - Thousands separated by commas (e.g., 7,697/2,832; 70,767), single space before units (24 h),
+    exact finite P values (zero 'P < 0.0001' truncation), bold lowercase panel labels a-d,
+    editable vector Arial text >= 5.2 pt everywhere.
 """
 
 from __future__ import annotations
@@ -29,6 +35,7 @@ import matplotlib.transforms as mtransforms
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+from scipy.stats import norm
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, roc_curve
 
@@ -48,7 +55,7 @@ TBL_DIR = PROJECT_DIR / "manuscript/tables"
 # Nature Portfolio physical double-column width: 183 mm
 FIG_WIDTH_MM = 183.0
 
-# Publication-safe typography (>= 5.0 pt rendered glyph floor everywhere; editable vector fonts)
+# Publication-safe typography (>= 5.2 pt rendered glyph floor; >= 1.0 pt minimum line width)
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
@@ -56,38 +63,44 @@ plt.rcParams.update(
         "font.size": 6.2,
         "axes.titlesize": 6.8,
         "axes.titleweight": "bold",
+        "axes.titlepad": 4.0,
         "axes.labelsize": 6.3,
         "xtick.labelsize": 5.7,
         "ytick.labelsize": 5.7,
-        "legend.fontsize": 5.5,
+        "legend.fontsize": 5.4,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.linewidth": 0.7,
-        "xtick.major.width": 0.65,
-        "ytick.major.width": 0.65,
-        "xtick.major.size": 2.6,
-        "ytick.major.size": 2.6,
+        "axes.linewidth": 1.0,
+        "xtick.major.width": 1.0,
+        "ytick.major.width": 1.0,
+        "xtick.major.size": 2.8,
+        "ytick.major.size": 2.8,
+        "lines.linewidth": 1.1,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
     }
 )
 
-# Colorblind-safe Okabe-Ito / Nature-harmonized palette
+# Strictly colorblind-safe Okabe-Ito Blue/Navy/Cyan vs Vermilion/Amber palette (zero red-green pairing)
 PALETTE = {
     "navy": "#1B4F72",
     "blue": "#0072B2",
-    "teal": "#009E73",
+    "sky": "#56B4E9",
     "vermilion": "#D55E00",
     "amber": "#E69F00",
     "purple": "#CC79A7",
     "slate": "#566573",
-    "lightgray": "#D5D8DC",
+    "lightgray": "#BDC3C7",
     "ink": "#1C2833",
     "softblue": "#EBF5FB",
-    "softgreen": "#E8F8F5",
+    "softsky": "#E8F4F8",
     "softamber": "#FEF9E7",
 }
+
+DIV_CMAP_CB = mcolors.LinearSegmentedColormap.from_list(
+    "okabe_vermilion_white_blue", ["#D55E00", "#F9EBEA", "#FFFFFF", "#EBF5FB", "#0072B2"]
+)
 
 
 def short_cohort_label(c: str) -> str:
@@ -98,6 +111,20 @@ def short_cohort_label(c: str) -> str:
         "MC-MED_v1.0.1": "MC-MED v1.0.1 (US)",
     }
     return mapping.get(c, c)
+
+
+def format_exact_p(hr: float, lo: float, hi: float, pv_raw: float) -> str:
+    lhr = math.log(float(hr))
+    se = (math.log(float(hi)) - math.log(float(lo))) / (2.0 * 1.959963984540054)
+    p_calc = float(2.0 * norm.sf(abs(lhr) / max(se, 1e-15)))
+    pv = pv_raw if pv_raw >= 1e-4 else p_calc
+    if pv < 1e-4:
+        exp_i = int(math.floor(math.log10(max(pv, 1e-300))))
+        mant = pv / (10.0 ** exp_i)
+        return f"P={mant:.1f}e{exp_i}"
+    if pv < 0.01:
+        return f"P={pv:.4f}"
+    return f"P={pv:.3f}"
 
 
 def add_nature_panel_label(
@@ -223,9 +250,9 @@ def build_table1_baseline() -> pd.DataFrame:
 
 
 # ==============================================================================
-# Figure 1 (2x2): Study Architecture, Myeloid Calibration, Zero-Anchored Heatmap & Gate
+# Figure 1 (2x2): Study Architecture, Myeloid Dot-Plot Calibration, Heatmap & Gate
 # ==============================================================================
-def plot_figure1(audit: dict) -> None:
+def plot_figure1(audit: dict, pre_audit: dict) -> None:
     cal = json.loads((PROJECT_DIR / "calibration_pbmc/eval_unseen_drugs_metrics.json").read_text(encoding="utf-8"))
     prs_df = pd.read_csv(PROJECT_DIR / "outputs/sepsis_virtual_screen/sepsis_drug_prs_scores.csv")
     tri_df = pd.read_csv(PROJECT_DIR / "outputs/triangulation/triangulation_all_70_pairs_blinded.csv")
@@ -235,17 +262,17 @@ def plot_figure1(audit: dict) -> None:
 
     # --- Panel a: Three-Layer Cryptographic Outcome-Blinded Architecture ---
     axA = fig.add_subplot(gs[0, 0])
-    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=6.5)
     axA.set_xlim(0, 100)
     axA.set_ylim(0, 100)
     axA.axis("off")
-    axA.set_title("Outcome-blinded three-layer triangulation", pad=8)
+    axA.set_title("Outcome-blinded three-layer triangulation", pad=4)
 
     boxes = [
         (4, 71, 92, 23, PALETTE["softblue"], PALETTE["blue"],
          "Layer 1 | Micro virtual-cell screen (CellGemma-E4B)",
          "OpenProblems myeloid calibration (146 drugs, α* = 0.0122)\n58 ICU drugs × primary sepsis MS1 & T/NK cells (GSE167363)"),
-        (4, 40, 92, 23, PALETTE["softgreen"], PALETTE["teal"],
+        (4, 40, 92, 23, PALETTE["softsky"], PALETTE["navy"],
          "Layer 2 | Whole-blood endotype & blinded power gate",
          "VANISH RCT (n = 176) & MARS (n = 802) SRS1/MS1 anchoring\nSHA-256 outcome vault sealed -> OSF lock (osf.io/5vxft, 11 trials)"),
         (4, 9, 92, 23, PALETTE["softamber"], PALETTE["vermilion"],
@@ -255,7 +282,7 @@ def plot_figure1(audit: dict) -> None:
     for bx, by, bw, bh, fc, ec, head, body in boxes:
         rect = mpatches.FancyBboxPatch(
             (bx, by), bw, bh, boxstyle="round,pad=1.2,rounding_size=2.5",
-            facecolor=fc, edgecolor=ec, linewidth=0.9
+            facecolor=fc, edgecolor=ec, linewidth=1.0
         )
         axA.add_patch(rect)
         axA.text(bx + 3.0, by + bh - 5.2, head, fontsize=5.8, fontweight="bold", color=PALETTE["ink"], va="top")
@@ -264,14 +291,15 @@ def plot_figure1(audit: dict) -> None:
     for y_top, y_bot in ((70.2, 64.2), (39.2, 33.2)):
         axA.annotate(
             "", xy=(50, y_bot), xytext=(50, y_top),
-            arrowprops=dict(arrowstyle="-|>", color=PALETTE["slate"], lw=0.9, mutation_scale=8)
+            arrowprops=dict(arrowstyle="-|>", color=PALETTE["slate"], lw=1.1, mutation_scale=8)
         )
 
-    # --- Panel b: Primary Human Myeloid Calibration with Compound-Cluster 95% CIs ---
+    # --- Panel b: Dot-and-CI Plot with All n = 16 Unseen Compounds Overlaid ---
     axB = fig.add_subplot(gs[0, 1])
-    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=10.0)
-    boot = audit["pbmc_calibration_audit"]["compound_cluster_bootstrap_2000"]
-    per_comp = pd.DataFrame(audit["pbmc_calibration_audit"]["per_compound_16_unseen"])
+    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=6.5)
+    all4 = pre_audit["pbmc_all4_methods_audit"]
+    boot4 = all4["compound_cluster_bootstrap_2000_all4"]
+    per_comp = pd.DataFrame(all4["per_compound_16_all4"])
     SRC_DIR.mkdir(parents=True, exist_ok=True)
     per_comp.to_csv(SRC_DIR / "Figure1b_unseen_16compounds_calibration.csv", index=False)
 
@@ -287,50 +315,69 @@ def plot_figure1(audit: dict) -> None:
         cal["scale_calibrated_parse_decoder"]["raw_lfc_pearson_meanshift_baseline"],
         cal["scale_calibrated_parse_decoder"]["raw_lfc_pearson_model"],
     ]
-    # 2,000-draw compound-cluster bootstrap 95% CIs (MLP finetune point benchmark shown without cluster CI)
-    ci_lows = [boot["zeroshot_ci95"][0], vals[1], boot["meanshift_ci95"][0], boot["calibrated_ci95"][0]]
-    ci_highs = [boot["zeroshot_ci95"][1], vals[1], boot["meanshift_ci95"][1], boot["calibrated_ci95"][1]]
-    colors_b = [PALETTE["lightgray"], "#AEB6BF", PALETTE["slate"], PALETTE["blue"]]
+    ci_lows = [
+        boot4["zeroshot_ci95"][0],
+        boot4["mlp_finetune_ci95"][0],
+        boot4["meanshift_ci95"][0],
+        boot4["calibrated_ci95"][0],
+    ]
+    ci_highs = [
+        boot4["zeroshot_ci95"][1],
+        boot4["mlp_finetune_ci95"][1],
+        boot4["meanshift_ci95"][1],
+        boot4["calibrated_ci95"][1],
+    ]
+    colors_b = [PALETTE["slate"], PALETTE["purple"], PALETTE["navy"], PALETTE["blue"]]
+    col_names_b = [
+        "raw_pearson_zeroshot",
+        "raw_pearson_mlp_finetune",
+        "raw_pearson_meanshift",
+        "raw_pearson_calibrated",
+    ]
 
     x_b = np.arange(4)
-    bars = axB.bar(x_b, vals, color=colors_b, width=0.52, edgecolor=PALETTE["ink"], linewidth=0.65, zorder=2)
-    for idx_bar in (0, 2, 3):
-        axB.errorbar(
-            [x_b[idx_bar]], [vals[idx_bar]],
-            yerr=[[vals[idx_bar] - ci_lows[idx_bar]], [ci_highs[idx_bar] - vals[idx_bar]]],
-            fmt="none", ecolor=PALETTE["ink"], elinewidth=0.9, capsize=2.8, zorder=4
-        )
-    # Overlay deterministic jittered per-compound correlations (n = 16 unseen drugs)
-    offsets_16 = np.linspace(-0.14, 0.14, len(per_comp))
-    for j_idx, col_name in ((0, "raw_pearson_zeroshot"), (2, "raw_pearson_meanshift"), (3, "raw_pearson_calibrated")):
-        pts = np.clip(per_comp[col_name].values, -0.35, 0.62)
-        axB.scatter(
-            np.full(len(pts), x_b[j_idx]) + offsets_16, pts,
-            s=8, color="#111111", alpha=0.45, linewidths=0, zorder=3
-        )
+    axB.axhline(vals[2], color=PALETTE["vermilion"], linestyle="--", linewidth=1.0, label="Mean-shift benchmark (0.268)")
+    axB.axhline(0.0, color="#888888", linestyle=":", linewidth=1.0)
 
-    axB.axhline(vals[2], color=PALETTE["vermilion"], linestyle="--", linewidth=0.75, label="Mean-shift benchmark (0.268)")
-    axB.axhline(0.0, color="#888888", linestyle=":", linewidth=0.6)
-    max_dots = [
-        float(per_comp["raw_pearson_zeroshot"].max()),
-        vals[1],
-        float(per_comp["raw_pearson_meanshift"].max()),
-        float(per_comp["raw_pearson_calibrated"].max()),
-    ]
-    for idx_bar, v in enumerate(vals):
-        y_txt = max(ci_highs[idx_bar], max_dots[idx_bar], v) + 0.04
-        axB.text(x_b[idx_bar], y_txt, f"{v:.3f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold")
+    offsets_16 = np.linspace(-0.16, 0.16, len(per_comp))
+    for idx_m in range(4):
+        pts = np.clip(per_comp[col_names_b[idx_m]].values, -0.35, 0.62)
+        axB.scatter(
+            np.full(len(pts), x_b[idx_m]) + offsets_16,
+            pts,
+            s=11,
+            color=colors_b[idx_m],
+            alpha=0.35,
+            edgecolors="none",
+            zorder=2,
+        )
+        axB.errorbar(
+            [x_b[idx_m]],
+            [vals[idx_m]],
+            yerr=[[vals[idx_m] - ci_lows[idx_m]], [ci_highs[idx_m] - vals[idx_m]]],
+            fmt="D" if idx_m == 3 else "o",
+            color=colors_b[idx_m],
+            ecolor=PALETTE["ink"],
+            markersize=5.2,
+            markeredgecolor=PALETTE["ink"],
+            markeredgewidth=1.0,
+            elinewidth=1.1,
+            capsize=3.0,
+            zorder=5,
+        )
+        y_txt = max(ci_highs[idx_m], float(per_comp[col_names_b[idx_m]].max()), vals[idx_m]) + 0.04
+        axB.text(x_b[idx_m], y_txt, f"{vals[idx_m]:.3f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold")
 
     axB.set_xticks(x_b)
     axB.set_xticklabels(methods, fontsize=5.6)
     axB.set_ylim(-0.52, 0.78)
     axB.set_ylabel("Unseen-drug Pearson r (n = 16 drugs)")
-    axB.set_title("Primary human myeloid calibration", pad=8)
+    axB.set_title("Primary human myeloid calibration", pad=4)
     axB.legend(loc="lower right", frameon=False, fontsize=5.4)
 
-    # --- Panel c: Zero-Anchored Multi-Axis Sepsis Perturbation Heatmap ---
+    # --- Panel c: Colorblind-Safe Zero-Anchored Multi-Axis Sepsis Perturbation Heatmap ---
     axC = fig.add_subplot(gs[1, 0])
-    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=6.5)
     featured_drugs = [
         "Cefepime", "Piperacillin", "Ceftriaxone",
         "Simvastatin", "Atorvastatin",
@@ -340,8 +387,6 @@ def plot_figure1(audit: dict) -> None:
         "Captopril", "Lisinopril",
     ]
     sub_p = prs_df.set_index("generic_name").loc[featured_drugs]
-    # Harmonize sign: positive = restorative, 0.00 = neutral white, negative = deleterious
-    # Column 5 shows weighted T/NK term (-0.15 * P_TNK) so every column is directly additive and zero-anchored!
     tnk_weighted = -0.15 * sub_p["tnk_toxicity_penalty"].values
     mat_signed = np.column_stack(
         [
@@ -359,7 +404,7 @@ def plot_figure1(audit: dict) -> None:
     ).to_csv(SRC_DIR / "Figure1c_17drugs_signed_prs_components.csv")
 
     norm_div = mcolors.TwoSlopeNorm(vmin=-1.35, vcenter=0.0, vmax=1.60)
-    im = axC.imshow(mat_signed, aspect="auto", cmap="RdBu", norm=norm_div)
+    im = axC.imshow(mat_signed, aspect="auto", cmap=DIV_CMAP_CB, norm=norm_div)
     col_labels = ["Total\nPRS", "Cosine\nrev.", "Alarmin\nsuppr.", "MHC-II\nrestor.", "T/NK\nterm"]
     axC.set_xticks(range(5))
     axC.set_xticklabels(col_labels, fontsize=5.5)
@@ -369,40 +414,40 @@ def plot_figure1(audit: dict) -> None:
         for j in range(mat_signed.shape[1]):
             val_cell = mat_signed[i, j]
             txt = f"{val_cell:+.2f}" if abs(val_cell) >= 0.005 else "0.00"
-            txt_col = "white" if (val_cell > 0.92 or val_cell < -0.72) else "#111111"
+            txt_col = "white" if (val_cell > 1.05 or val_cell < -0.85) else "#111111"
             axC.text(j, i, txt, ha="center", va="center", fontsize=5.3, color=txt_col)
-    axC.set_title("Sepsis MS1 & T/NK profile at clinical Cmax", pad=8)
+    axC.set_title("Sepsis MS1 & T/NK profile at clinical Cmax", pad=4)
     cax = axC.inset_axes([0.0, -0.18, 1.0, 0.035])
     cax.set_label("<colorbar>")
     cbar = fig.colorbar(im, cax=cax, orientation="horizontal")
+    cbar.outline.set_linewidth(1.0)
     cbar.set_ticks([-1.0, -0.5, 0.0, 0.5, 1.0, 1.5])
-    cbar.ax.tick_params(labelsize=5.4, pad=1.5)
+    cbar.ax.tick_params(labelsize=5.4, pad=1.5, width=1.0)
     cbar.set_label("Signed score (0 = neutral; blue > 0 restorative)", fontsize=5.4, labelpad=2.5)
 
     # --- Panel d: Outcome-Blinded Pre-OSF Selection Gate (63 Realized / 70 Dictionary Pairs) ---
     axD = fig.add_subplot(gs[1, 1])
-    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=6.5)
     tri_df.to_csv(SRC_DIR / "Figure1d_blinded_pairs_gate.csv", index=False)
 
-    axD.axhspan(80, 106, xmin=(0.50 + 0.29) / (1.54 + 0.29), xmax=1.0, color=PALETTE["softgreen"], alpha=0.85, zorder=0)
-    axD.axhline(80.0, color=PALETTE["slate"], linestyle="--", linewidth=0.7)
-    axD.axvline(0.50, color=PALETTE["teal"], linestyle="--", linewidth=0.7)
-    axD.axvline(0.07, color=PALETTE["amber"], linestyle=":", linewidth=0.8)
+    axD.axhspan(80, 106, xmin=(0.50 + 0.29) / (1.54 + 0.29), xmax=1.0, color=PALETTE["softblue"], alpha=0.90, zorder=0)
+    axD.axhline(80.0, color=PALETTE["slate"], linestyle="--", linewidth=1.0)
+    axD.axvline(0.50, color=PALETTE["blue"], linestyle="--", linewidth=1.0)
+    axD.axvline(0.07, color=PALETTE["amber"], linestyle=":", linewidth=1.0)
 
     for _, row in tri_df.iterrows():
         tier = str(row["osf_prespecified_tier"])
         x = float(row["delta_prs"])
         y = float(row["power_hr080"]) * 100.0
         if tier.startswith("Tier1_"):
-            axD.scatter(x, y, s=36, color=PALETTE["vermilion"], edgecolor="black", linewidth=0.6, zorder=5)
+            axD.scatter(x, y, s=38, color=PALETTE["vermilion"], edgecolors="black", linewidths=1.0, zorder=5)
         elif tier.startswith("Tier2"):
-            axD.scatter(x, y, s=28, color=PALETTE["blue"], edgecolor="black", linewidth=0.5, zorder=4)
+            axD.scatter(x, y, s=30, color=PALETTE["blue"], edgecolors="black", linewidths=1.0, zorder=4)
         elif tier.startswith("Tier3_"):
-            axD.scatter(x, y, s=32, marker="D", color=PALETTE["amber"], edgecolor="black", linewidth=0.6, zorder=5)
+            axD.scatter(x, y, s=34, marker="D", color=PALETTE["amber"], edgecolors="black", linewidths=1.0, zorder=5)
         else:
-            axD.scatter(x, y, s=14, color="#BDC3C7", alpha=0.75, zorder=2)
+            axD.scatter(x, y, s=16, color=PALETTE["lightgray"], alpha=0.80, edgecolors="none", zorder=2)
 
-    # Sort NC1, NC2, NC3 dynamically by their actual y (power) so left-margin callouts never cross!
     nc_rows = tri_df[tri_df["osf_prespecified_tier"].astype(str).str.startswith("Tier3_")].copy()
     nc_rows["y_pct"] = nc_rows["power_hr080"].astype(float) * 100.0
     nc_rows = nc_rows.sort_values("y_pct", ascending=False).reset_index(drop=True)
@@ -413,9 +458,9 @@ def plot_figure1(audit: dict) -> None:
         "Tier1_Primary_P3": ("P3 (Prop/Mid)", (0.84, 64.0)),
         "Tier2A_TriangularReplication_S1": ("S1", (1.14, 70.0)),
         "Tier2A_TriangularReplication_S2": ("S2", (1.33, 86.0)),
-        "Tier2B_SecondaryModerate_S3": ("S3", (0.31, 93.0)),
-        "Tier2B_SecondaryModerate_S4": ("S4", (0.24, 68.0)),
-        "Tier2B_SecondaryModerate_S5": ("S5", (0.24, 52.0)),
+        "Tier2B_SecondaryModerate_S3": ("S3", (0.33, 91.0)),
+        "Tier2B_SecondaryModerate_S4": ("S4", (0.33, 68.0)),
+        "Tier2B_SecondaryModerate_S5": ("S5", (0.17, 97.5)),
     }
     for slot_idx, (_, ncr) in enumerate(nc_rows.iterrows()):
         t_nc = str(ncr["osf_prespecified_tier"])
@@ -429,21 +474,21 @@ def plot_figure1(audit: dict) -> None:
                 lbl,
                 xy=(float(row["delta_prs"]), float(row["power_hr080"]) * 100.0),
                 xytext=(tx, ty),
-                arrowprops=dict(arrowstyle="-", color="#7F8C8D", lw=0.5, shrinkA=2, shrinkB=3),
+                arrowprops=dict(arrowstyle="-", color="#7F8C8D", lw=1.0, shrinkA=2, shrinkB=3),
                 fontsize=5.5,
                 fontweight="bold" if t.startswith("Tier1_") else "normal",
                 color=PALETTE["vermilion"] if t.startswith("Tier1_") else (PALETTE["ink"] if t.startswith("Tier3_") else PALETTE["navy"]),
             )
 
-    axD.scatter([], [], s=32, color=PALETTE["vermilion"], edgecolor="black", label="Tier 1 primary (P1–P3)")
-    axD.scatter([], [], s=26, color=PALETTE["blue"], edgecolor="black", label="Tier 2 secondary (S1–S5)")
-    axD.scatter([], [], s=28, marker="D", color=PALETTE["amber"], edgecolor="black", label="Tier 3 neg. ctrl (NC1–NC3)")
-    axD.scatter([], [], s=14, color="#BDC3C7", label="Unpowered (<80%)")
+    axD.scatter([], [], s=34, color=PALETTE["vermilion"], edgecolors="black", linewidths=1.0, label="Tier 1 primary (P1–P3)")
+    axD.scatter([], [], s=28, color=PALETTE["blue"], edgecolors="black", linewidths=1.0, label="Tier 2 secondary (S1–S5)")
+    axD.scatter([], [], s=30, marker="D", color=PALETTE["amber"], edgecolors="black", linewidths=1.0, label="Tier 3 neg. ctrl (NC1–NC3)")
+    axD.scatter([], [], s=16, color=PALETTE["lightgray"], edgecolors="none", label="Unpowered (<80%)")
     axD.set_xlim(-0.29, 1.54)
     axD.set_ylim(-4, 107)
     axD.set_xlabel("Within-ATC-4 reversal divergence (ΔPRS)")
     axD.set_ylabel("Blinded power for HR ≤ 0.80 (%)")
-    axD.set_title("Blinded pre-OSF gate (63 realized / 70 pairs)", pad=8)
+    axD.set_title("Blinded pre-OSF gate (63 realized / 70 pairs)", pad=4)
     axD.legend(loc="lower right", frameon=False, fontsize=5.3)
 
     fig.subplots_adjust(left=0.14, right=0.97, top=0.93, bottom=0.15)
@@ -451,7 +496,7 @@ def plot_figure1(audit: dict) -> None:
 
 
 # ==============================================================================
-# Figure 2 (2x2): VANISH/MARS Anchoring, 11-Trial Forest & All-11 vs 7-Trial Slope
+# Figure 2 (2x2): VANISH/MARS Dot-Plot Anchoring, 11-Trial Forest & Slope
 # ==============================================================================
 def plot_figure2(audit: dict) -> None:
     rct_mod = import_module("06_rct_transcriptomic_anchoring")
@@ -470,7 +515,7 @@ def plot_figure2(audit: dict) -> None:
 
     # --- Panel a: VANISH RCT ROC Curve (MS1 Axis & Transcriptomic MLR vs SRS1) ---
     axA = fig.add_subplot(gs[0, 0])
-    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=6.5)
     v_srs = v_meta[v_meta["srs"].isin([1, 2])].copy()
     y_true = (v_srs["srs"] == 1).astype(int).values
     fpr, tpr, _ = roc_curve(y_true, v_srs["ms1_score"].values)
@@ -478,16 +523,16 @@ def plot_figure2(audit: dict) -> None:
     fpr_m, tpr_m, _ = roc_curve(y_true, v_srs["tx_mlr_proxy"].values)
     auc_m = roc_auc_score(y_true, v_srs["tx_mlr_proxy"].values)
 
-    axA.plot(fpr, tpr, color=PALETTE["navy"], linewidth=1.6, label=f"Single-cell MS1 axis (AUROC = {auc_val:.3f})")
+    axA.plot(fpr, tpr, color=PALETTE["navy"], linewidth=1.6, label=f"MS1 axis: {auc_val:.3f} (0.746–0.876)")
     axA.fill_between(fpr, tpr, alpha=0.10, color=PALETTE["blue"])
-    axA.plot(fpr_m, tpr_m, color=PALETTE["teal"], linewidth=1.2, linestyle="-.", label=f"Lineage MLR proxy (AUROC = {auc_m:.3f})")
-    axA.plot([0, 1], [0, 1], color=PALETTE["slate"], linestyle="--", linewidth=0.7)
+    axA.plot(fpr_m, tpr_m, color=PALETTE["blue"], linewidth=1.3, linestyle="-.", label=f"MLR proxy: {auc_m:.3f} (0.535–0.696)")
+    axA.plot([0, 1], [0, 1], color=PALETTE["slate"], linestyle="--", linewidth=1.0)
     axA.set_xlim(-0.02, 1.04)
     axA.set_ylim(-0.34, 1.06)
     axA.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
     axA.set_xlabel("1 − Specificity (false-positive rate)")
     axA.set_ylabel("Sensitivity for SRS1 endotype")
-    axA.set_title("VANISH RCT (E-MTAB-7581, n = 176)", pad=8)
+    axA.set_title("VANISH RCT (E-MTAB-7581, n = 176)", pad=4)
     axA.text(
         0.50, 0.33,
         "MS1 vs SRS1: P = 7.7e-13\nTx-MLR vs MS1: ρ = +0.235",
@@ -495,70 +540,96 @@ def plot_figure2(audit: dict) -> None:
     )
     axA.legend(loc="lower left", bbox_to_anchor=(0.01, 0.0), frameon=False, fontsize=5.2, handlelength=1.3, labelspacing=0.25)
 
-    # --- Panel b: VANISH Steroid × SRS2 & MARS Quartiles with 95% Wilson CIs ---
+    # --- Panel b: Dot-and-95%-Wilson-CI Plot of VANISH & MARS 28-Day Mortality (Zero Bars!) ---
     axB = fig.add_subplot(gs[0, 1])
-    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=6.5)
     tx_info = audit["transcriptomic_mlr_and_quartiles"]
     cells_v = tx_info["vanish_steroid_cells"]
     cells_m = tx_info["mars_quartiles"]
 
     all_cells = [
-        ("Plc\nSRS1", cells_v[0]["deaths"], cells_v[0]["n"], PALETTE["slate"]),
-        ("Hyd\nSRS1", cells_v[1]["deaths"], cells_v[1]["n"], PALETTE["teal"]),
-        ("Plc\nSRS2", cells_v[2]["deaths"], cells_v[2]["n"], PALETTE["slate"]),
-        ("Hyd\nSRS2", cells_v[3]["deaths"], cells_v[3]["n"], PALETTE["vermilion"]),
-        ("MARS\nQ1", cells_m[0]["deaths"], cells_m[0]["n"], "#AED6F1"),
-        ("MARS\nQ2", cells_m[1]["deaths"], cells_m[1]["n"], "#5DADE2"),
-        ("MARS\nQ3", cells_m[2]["deaths"], cells_m[2]["n"], PALETTE["blue"]),
-        ("MARS\nQ4", cells_m[3]["deaths"], cells_m[3]["n"], PALETTE["navy"]),
+        ("Plc\nSRS1", cells_v[0]["deaths"], cells_v[0]["n"], PALETTE["slate"], "o"),
+        ("Hyd\nSRS1", cells_v[1]["deaths"], cells_v[1]["n"], PALETTE["blue"], "s"),
+        ("Plc\nSRS2", cells_v[2]["deaths"], cells_v[2]["n"], PALETTE["slate"], "o"),
+        ("Hyd\nSRS2", cells_v[3]["deaths"], cells_v[3]["n"], PALETTE["vermilion"], "D"),
+        ("MARS\nQ1", cells_m[0]["deaths"], cells_m[0]["n"], PALETTE["sky"], "o"),
+        ("MARS\nQ2", cells_m[1]["deaths"], cells_m[1]["n"], PALETTE["blue"], "o"),
+        ("MARS\nQ3", cells_m[2]["deaths"], cells_m[2]["n"], PALETTE["navy"], "o"),
+        ("MARS\nQ4", cells_m[3]["deaths"], cells_m[3]["n"], PALETTE["ink"], "s"),
     ]
     x_pos = np.array([0.0, 0.52, 1.20, 1.72, 2.65, 3.20, 3.75, 4.30])
     heights = [c[1] / c[2] * 100.0 for c in all_cells]
     ci_lo = [wilson_ci_pct(c[1], c[2])[0] for c in all_cells]
     ci_hi = [wilson_ci_pct(c[1], c[2])[1] for c in all_cells]
 
-    axB.bar(x_pos, heights, width=0.40, color=[c[3] for c in all_cells], edgecolor=PALETTE["ink"], linewidth=0.6)
-    axB.errorbar(
-        x_pos, heights,
-        yerr=[np.maximum(0, np.array(heights) - np.array(ci_lo)), np.maximum(0, np.array(ci_hi) - np.array(heights))],
-        fmt="none", ecolor=PALETTE["ink"], elinewidth=0.75, capsize=2.0
-    )
-    for xp, c_tup, ch in zip(x_pos, all_cells, ci_hi):
-        axB.text(xp, ch + 1.4, f"{c_tup[1]}/{c_tup[2]}", ha="center", va="bottom", fontsize=5.3)
+    pd.DataFrame(
+        [
+            {
+                "group": c[0].replace("\n", " "),
+                "deaths": c[1],
+                "n_total": c[2],
+                "mortality_28d_pct": round(h, 2),
+                "wilson_ci95_low_pct": round(lo, 2),
+                "wilson_ci95_high_pct": round(hi, 2),
+            }
+            for c, h, lo, hi in zip(all_cells, heights, ci_lo, ci_hi)
+        ]
+    ).to_csv(SRC_DIR / "Figure2b_vanish_mars_28d_mortality_dotplot.csv", index=False)
 
-    axB.axvline(2.18, color="#888888", linestyle=":", linewidth=0.8)
+    # Connect MARS Q1..Q4 trend line lightly behind markers (>= 1.0 pt)
+    axB.plot(x_pos[4:], heights[4:], color=PALETTE["sky"], linestyle="-", linewidth=1.0, zorder=2)
+
+    for xp, c_tup, h_val, lo_v, hi_v in zip(x_pos, all_cells, heights, ci_lo, ci_hi):
+        axB.errorbar(
+            [xp],
+            [h_val],
+            yerr=[[max(0.0, h_val - lo_v)], [max(0.0, hi_v - h_val)]],
+            fmt=c_tup[4],
+            color=c_tup[3],
+            ecolor=PALETTE["ink"],
+            markersize=4.8,
+            markeredgecolor=PALETTE["ink"],
+            markeredgewidth=1.0,
+            elinewidth=1.1,
+            capsize=2.4,
+            zorder=5,
+        )
+        axB.text(xp, hi_v + 1.8, f"{c_tup[1]}/{c_tup[2]}", ha="center", va="bottom", fontsize=5.3)
+
+    axB.axvline(2.18, color="#888888", linestyle=":", linewidth=1.0)
+    axB.set_xlim(-0.38, 4.68)
     axB.set_xticks(x_pos)
     axB.set_xticklabels([c[0] for c in all_cells], fontsize=5.3)
-    axB.set_ylim(0, 86)
+    axB.set_ylim(0, 88)
     axB.set_ylabel("28-day mortality (%, 95% CI)")
-    axB.set_title("VANISH (n = 117) & MARS (n = 479) outcomes", pad=8)
+    axB.set_title("VANISH (n = 117) & MARS (n = 479) outcomes", pad=4)
     axB.text(0.02, 0.94, "VANISH Hyd×SRS2\nOR = 7.54, P = 0.017", transform=axB.transAxes, fontsize=5.4, va="top", color=PALETTE["vermilion"], fontweight="bold")
     axB.text(0.53, 0.94, "MARS Host Index\nOR = 1.40/SD, P = 0.0032", transform=axB.transAxes, fontsize=5.4, va="top", color=PALETTE["navy"], fontweight="bold")
 
     # --- Panel c: Unclipped Log-HR Forest Plot of All 11 OSF Target Trials ---
     axC = fig.add_subplot(gs[1, 0])
-    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=6.5)
     plot_order = master_df.iloc[::-1].reset_index(drop=True)
     y_idx = np.arange(len(plot_order))
     hrs_all = plot_order["pooled_hr"].astype(float).values
     assert np.all(hrs_all > 0), "Log-scale HRs must be strictly positive"
 
-    axC.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=0.75)
+    axC.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=1.0)
     for i, row in plot_order.iterrows():
         tier = str(row["osf_tier"])
         hr = float(row["pooled_hr"])
         lo = float(row["ci95_low"])
         hi = float(row["ci95_high"])
         if tier == "Tier1_Primary_P3":
-            col, lw, ms = PALETTE["teal"], 1.6, 4.8
+            col, lw, ms = PALETTE["navy"], 1.6, 5.0
         elif tier.startswith("Tier1_"):
-            col, lw, ms = PALETTE["vermilion"], 1.1, 4.0
+            col, lw, ms = PALETTE["vermilion"], 1.15, 4.2
         elif tier.startswith("Tier2"):
-            col, lw, ms = PALETTE["blue"], 1.1, 3.8
+            col, lw, ms = PALETTE["blue"], 1.15, 4.0
         else:
-            col, lw, ms = PALETTE["amber"], 1.1, 3.8
+            col, lw, ms = PALETTE["amber"], 1.15, 4.0
         axC.plot([lo, hi], [i, i], color=col, linewidth=lw)
-        axC.plot(hr, i, marker="D" if tier.startswith("Tier3_") else "o", color=col, markersize=ms, markeredgecolor="black", markeredgewidth=0.5)
+        axC.plot(hr, i, marker="D" if (tier.startswith("Tier3_") or tier == "Tier1_Primary_P3") else "o", color=col, markersize=ms, markeredgecolor="black", markeredgewidth=1.0)
         axC.text(5.7, i, f"{hr:.2f} ({lo:.2f}–{hi:.2f})", va="center", ha="left", fontsize=5.3, fontweight="bold" if tier == "Tier1_Primary_P3" else "normal")
 
     pretty_short = {
@@ -579,11 +650,11 @@ def plot_figure2(audit: dict) -> None:
     axC.set_xticklabels(["0.25", "0.5", "1", "2", "5"], fontsize=5.5)
     axC.minorticks_off()
     axC.set_xlabel("Pooled 28-day mortality HR (log scale)")
-    axC.set_title("All 11 OSF target trials (osf.io/5vxft)", pad=8)
+    axC.set_title("All 11 OSF target trials (osf.io/5vxft)", pad=4)
 
     # --- Panel d: All-11-Trial Meta-Regression & 7-Trial Host-Support Calibration ---
     axD = fig.add_subplot(gs[1, 1])
-    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=6.5)
     master_df["log_hr"] = np.log(master_df["pooled_hr"].astype(float))
     master_df["se_log_hr"] = (np.log(master_df["ci95_high"].astype(float)) - np.log(master_df["ci95_low"].astype(float))) / (2.0 * 1.959964)
     master_df.to_csv(SRC_DIR / "Figure2cd_all11_trials_meta_regression.csv", index=False)
@@ -592,26 +663,25 @@ def plot_figure2(audit: dict) -> None:
     host_sub = master_df[~master_df["osf_tier"].isin(conf_tiers)].copy()
     conf_sub = master_df[master_df["osf_tier"].isin(conf_tiers)].copy()
 
-    axD.axhline(0.0, color="#777777", linestyle="--", linewidth=0.7)
+    axD.axhline(0.0, color="#777777", linestyle="--", linewidth=1.0)
     axD.errorbar(
         host_sub["delta_prs"], host_sub["log_hr"], yerr=1.96 * host_sub["se_log_hr"],
-        fmt="o", color=PALETTE["navy"], markersize=4.5, elinewidth=0.75, capsize=2.0,
-        markeredgecolor="black", markeredgewidth=0.5, zorder=5, label="Host-support trials (n = 7)"
+        fmt="o", color=PALETTE["blue"], markersize=4.6, elinewidth=1.0, capsize=2.2,
+        markeredgecolor="black", markeredgewidth=1.0, zorder=5, label="Host-support trials (n = 7)"
     )
     axD.errorbar(
         conf_sub["delta_prs"], conf_sub["log_hr"], yerr=1.96 * conf_sub["se_log_hr"],
-        fmt="s", color=PALETTE["vermilion"], mfc="white", markersize=4.5, elinewidth=0.75, capsize=2.0,
+        fmt="s", color=PALETTE["vermilion"], mfc="white", markersize=4.6, elinewidth=1.0, capsize=2.2,
         markeredgewidth=1.1, zorder=4, label="Opioid-palliative / Abx (n = 4)"
     )
 
-    # All-11-trial IVW meta-regression line + 7-trial host-support WLS line
     c_all = audit["correlations_and_random_effects_rd28"]["prespecified_all_11_trials"]
     c_host = audit["correlations_and_random_effects_rd28"]["post_osf_7_host_support_trials"]
     xg = np.linspace(0.0, 1.32, 100)
     y_ivw_11 = c_all["ivw_meta_reg_intercept_loghr"] + c_all["ivw_meta_reg_slope_per_dprs"] * xg
     y_ivw_7 = c_host["ivw_meta_reg_intercept_loghr"] + c_host["ivw_meta_reg_slope_per_dprs"] * xg
     axD.plot(xg, y_ivw_11, color=PALETTE["slate"], linestyle=":", linewidth=1.2, label="All-11 IVW slope (P = 0.0046)")
-    axD.plot(xg, y_ivw_7, color=PALETTE["teal"], linestyle="-", linewidth=1.4, label="Host-support WLS (P = 0.0107)")
+    axD.plot(xg, y_ivw_7, color=PALETTE["navy"], linestyle="-", linewidth=1.4, label="Host-support WLS (P = 0.0107)")
 
     lbl_d = {
         "P3": (0.66, -0.82), "S1": (0.87, -0.56), "S2": (1.03, -1.24),
@@ -624,7 +694,7 @@ def plot_figure2(audit: dict) -> None:
         tx, ty = lbl_d[sid]
         axD.annotate(
             sid, xy=(float(r["delta_prs"]), float(r["log_hr"])), xytext=(tx, ty),
-            arrowprops=dict(arrowstyle="-", color="#95A5A6", lw=0.45, shrinkA=2, shrinkB=3),
+            arrowprops=dict(arrowstyle="-", color="#95A5A6", lw=1.0, shrinkA=2, shrinkB=3),
             fontsize=5.4, fontweight="bold" if sid == "P3" else "normal",
             color=PALETTE["vermilion"] if r["osf_tier"] in conf_tiers else PALETTE["ink"]
         )
@@ -638,7 +708,7 @@ def plot_figure2(audit: dict) -> None:
     axD.set_ylim(-2.15, 2.75)
     axD.set_xlabel("Within-class divergence (ΔPRS)")
     axD.set_ylabel("Observed clinical log(HR) ± 95% CI")
-    axD.set_title("Micro-to-macro calibration across 11 trials", pad=8)
+    axD.set_title("Micro-to-macro calibration across 11 trials", pad=4)
     axD.legend(loc="upper left", frameon=False, fontsize=5.2, ncol=1, labelspacing=0.25)
 
     fig.subplots_adjust(left=0.14, right=0.97, top=0.93, bottom=0.09)
@@ -692,7 +762,6 @@ def compute_p3_love_and_competing_risk_curves() -> Tuple[pd.DataFrame, pd.DataFr
         w_ow_raw = np.where(y_arm == 1, 1.0 - ex, ex)
         w_ow = w_ow_raw / np.mean(w_ow_raw)
 
-        # Include ALL 15 features (clinical/lab covariates AND missingness indicators)
         X_adh = X_cov[adh_mask]
         for j, fname in enumerate(feat_names):
             for w_lbl, w_vec in (("Unweighted", np.ones_like(w_ow)), ("Stabilized_IPCW", w_ipcw), ("Overlap_Weight", w_ow)):
@@ -704,7 +773,6 @@ def compute_p3_love_and_competing_risk_curves() -> Tuple[pd.DataFrame, pd.DataFr
                 smd = abs(m1 - m0) / max(1e-8, math.sqrt((v1 + v0) / 2.0))
                 smd_rows.append({"cohort": coh_name, "covariate": fname, "scheme": w_lbl, "abs_smd": round(float(smd), 4)})
 
-        # Competing-risk live-discharge retention through Day 28 (Y_it = 0 after live discharge)
         eff_a = float(np.sum(w_ow[y_arm == 1]) / np.sum(w_ow))
         pool_frac = float(adh_mask.sum()) / float(len(sub_c))
         c_t, c_ev, c_arm, c_w, c_X = [], [], [], [], []
@@ -720,7 +788,6 @@ def compute_p3_love_and_competing_risk_curves() -> Tuple[pd.DataFrame, pd.DataFr
         c_t = np.array(c_t); c_ev = np.array(c_ev); c_arm = np.array(c_arm); c_w = np.array(c_w); c_X = np.vstack(c_X)
         n_core = min(8, c_X.shape[1])
         obs_day = np.clip(np.ceil(c_t / 24.0).astype(int), 1, 28)
-        # Retain live-discharged patients (c_ev == 0) in risk set through Day 28
         risk_end_day = np.where(c_ev == 1, obs_day, 28)
 
         py, pX, pw_l = [], [], []
@@ -772,23 +839,23 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     fig = plt.figure(figsize=(FIG_WIDTH_MM / 25.4, 158.0 / 25.4))
     gs = gridspec.GridSpec(2, 2, width_ratios=[1.0, 1.0], height_ratios=[1.02, 0.98], wspace=0.38, hspace=0.40)
 
-    # --- Panel a: Four-Cohort & Pooled Log-HR Forest Plot ---
+    # --- Panel a: Four-Cohort & Pooled Log-HR Forest Plot (Exact P Values + Commas) ---
     axA = fig.add_subplot(gs[0, 0])
-    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=6.5)
     cohorts_p3 = p3_ow["per_cohort"]
     meta_p3 = p3_ow["meta"]
     items = [
-        (short_cohort_label(c["cohort"]), c["n_initiators_a"], c["n_initiators_b"], c["hr"], c["ci95_low"], c["ci95_high"], c["p_value"], False)
+        (short_cohort_label(c["cohort"]), int(c["n_initiators_a"]), int(c["n_initiators_b"]), float(c["hr"]), float(c["ci95_low"]), float(c["ci95_high"]), float(c["p_value"]), False)
         for c in cohorts_p3
     ]
     items.append(
         (
             "Pooled random effects (k = 4)",
-            p3_ow["total_n_init_a"],
-            p3_ow["total_n_init_b"],
-            meta_p3["pooled_hr"],
-            meta_p3["ci95_low"],
-            meta_p3["ci95_high"],
+            int(p3_ow["total_n_init_a"]),
+            int(p3_ow["total_n_init_b"]),
+            float(meta_p3["pooled_hr"]),
+            float(meta_p3["ci95_low"]),
+            float(meta_p3["ci95_high"]),
             0.008329,
             True,
         )
@@ -796,27 +863,27 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     items_rev = items[::-1]
     assert np.all(np.array([x[3] for x in items_rev]) > 0), "HRs must be positive for log scale"
 
-    axA.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=0.75)
+    axA.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=1.0)
     for idx, (lbl, na, nb, hr, lo, hi, pv, is_pool) in enumerate(items_rev):
-        col = PALETTE["vermilion"] if is_pool else PALETTE["navy"]
+        col = PALETTE["vermilion"] if is_pool else PALETTE["blue"]
         axA.plot([lo, hi], [idx, idx], color=col, linewidth=1.8 if is_pool else 1.3)
-        axA.plot(hr, idx, marker="D" if is_pool else "s", color=col, markersize=5.2 if is_pool else 4.2)
-        ptxt = f"Padj={pv:.4f}" if is_pool else ("P<0.0001" if pv < 0.0001 else (f"P={pv:.4f}" if pv < 0.01 else f"P={pv:.3f}"))
-        axA.text(1.30, idx, f"{hr:.2f} ({lo:.2f}–{hi:.2f}) | {ptxt}", va="center", ha="left", fontsize=5.3, fontweight="bold" if is_pool else "normal")
+        axA.plot(hr, idx, marker="D" if is_pool else "s", color=col, markersize=5.2 if is_pool else 4.2, markeredgecolor="black", markeredgewidth=1.0)
+        ptxt = f"Padj={pv:.4f}" if is_pool else format_exact_p(hr, lo, hi, pv)
+        axA.text(1.30, idx, f"{hr:.2f} ({lo:.2f}–{hi:.2f}) | {ptxt}", va="center", ha="left", fontsize=5.2, fontweight="bold" if is_pool else "normal")
 
     axA.set_yticks(range(len(items_rev)))
-    axA.set_yticklabels([f"{x[0]}\n(n = {x[1]}/{x[2]})" for x in items_rev], fontsize=5.4)
+    axA.set_yticklabels([f"{x[0]}\n(n = {x[1]:,}/{x[2]:,})" for x in items_rev], fontsize=5.4)
     axA.set_xscale("log")
-    axA.set_xlim(0.26, 6.2)
+    axA.set_xlim(0.26, 6.6)
     axA.set_xticks([0.3, 0.5, 0.7, 1.0, 1.2])
     axA.set_xticklabels(["0.3", "0.5", "0.7", "1.0", "1.2"], fontsize=5.4)
     axA.minorticks_off()
     axA.set_xlabel("28-day mortality HR (log scale)")
-    axA.set_title("Trial P3: Propofol vs Midazolam (N = 10,529)", pad=8)
+    axA.set_title("Trial P3: Propofol vs Midazolam (N = 10,529)", pad=4)
 
     # --- Panel b: Complete 15-Feature Covariate & Missingness Balance Love Plot ---
     axB = fig.add_subplot(gs[0, 1])
-    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axB, "b", dx_pt=-28.0, dy_pt=6.5)
     pretty_cov = {
         "age": "Age",
         "sex_male": "Male sex",
@@ -841,25 +908,23 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     ipcw_vals = [float(piv.loc[c, "Stabilized_IPCW"]) for c in cov_order]
     ow_vals = [float(piv.loc[c, "Overlap_Weight"]) for c in cov_order]
 
-    axB.axvspan(0.0, 0.10, color=PALETTE["softgreen"], alpha=0.9, zorder=0)
-    axB.axvline(0.10, color=PALETTE["teal"], linestyle="--", linewidth=0.8, label="Target SMD < 0.10")
-    axB.plot(unw_vals, y_b, "o--", color=PALETTE["vermilion"], markersize=3.4, linewidth=0.85, label="Unweighted (max 1.272)")
-    axB.plot(ipcw_vals, y_b, "^-", color=PALETTE["amber"], markersize=3.4, linewidth=0.85, label="Stabilized IPCW (max 0.385)")
-    axB.plot(ow_vals, y_b, "s-", color=PALETTE["teal"], markersize=3.6, linewidth=1.1, label="Overlap weight (max 0.085)")
+    axB.axvspan(0.0, 0.10, color=PALETTE["softblue"], alpha=0.95, zorder=0)
+    axB.axvline(0.10, color=PALETTE["navy"], linestyle="--", linewidth=1.0, label="Target SMD < 0.10")
+    axB.plot(unw_vals, y_b, "o--", color=PALETTE["vermilion"], markersize=3.5, linewidth=1.0, label="Unweighted (max 1.272)")
+    axB.plot(ipcw_vals, y_b, "^-", color=PALETTE["amber"], markersize=3.5, linewidth=1.0, label="Stabilized IPCW (max 0.385)")
+    axB.plot(ow_vals, y_b, "s-", color=PALETTE["blue"], markersize=3.7, linewidth=1.2, label="Overlap weight (max 0.085)")
     axB.set_yticks(y_b)
     axB.set_yticklabels([pretty_cov[c] for c in cov_order], fontsize=5.3)
     axB.set_xlim(-0.03, 1.36)
     axB.set_xlabel("Max absolute SMD across 4 cohorts")
-    axB.set_title("All 15 baseline & missingness features", pad=8)
+    axB.set_title("All 15 baseline & missingness features", pad=4)
     axB.legend(loc="lower right", frameon=False, fontsize=5.2)
 
     # --- Panel c: Competing-Risk Live-Discharge-Retained 28-Day Cumulative Mortality ---
     axC = fig.add_subplot(gs[1, 0])
-    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=10.0)
-    # Weight daily curves across cohorts using DerSimonian-Laird random-effects weights so Day-28 gap matches RD28,CIF (-6.10%)
+    add_nature_panel_label(fig, axC, "c", dx_pt=-28.0, dy_pt=6.5)
     day28_sub = curve_df[curve_df["day"] == 28].copy()
     tau2_cif = float(audit["p3_deep_causal_diagnostics"]["competing_risk_live_discharge_rd28_re"]["tau2"])
-    # Approximate per-cohort variance p*(1-p)*(1/nA + 1/nB) + tau2
     coh_na_nb = {c["cohort"]: (c["n_initiators_a"], c["n_initiators_b"]) for c in cohorts_p3}
     re_w_map = {}
     for _, r28 in day28_sub.iterrows():
@@ -880,24 +945,24 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     mp_arr = np.array([x[1] for x in pooled_days])
     mm_arr = np.array([x[2] for x in pooled_days])
 
-    axC.plot(days_arr, mm_arr, color=PALETTE["vermilion"], linewidth=1.7, label="Midazolam initiation")
-    axC.plot(days_arr, mp_arr, color=PALETTE["teal"], linewidth=1.7, label="Propofol initiation")
-    axC.fill_between(days_arr, mp_arr, mm_arr, color=PALETTE["teal"], alpha=0.10)
+    axC.plot(days_arr, mm_arr, color=PALETTE["vermilion"], linestyle="--", linewidth=1.7, label="Midazolam initiation")
+    axC.plot(days_arr, mp_arr, color=PALETTE["blue"], linestyle="-", linewidth=1.7, label="Propofol initiation")
+    axC.fill_between(days_arr, mp_arr, mm_arr, color=PALETTE["blue"], alpha=0.10)
     axC.set_xlim(0, 28)
     axC.set_ylim(0, max(mm_arr.max() * 1.32, 24.0))
     axC.set_xlabel("Days from Sepsis-3 onset (t0)")
     axC.set_ylabel("Cumulative 28-day mortality (%)")
-    axC.set_title("Competing-risk 28-day mortality (live discharge retained)", pad=8)
+    axC.set_title("Competing-risk 28-day mortality (live discharge retained)", pad=4)
     axC.text(
         0.04, 0.93,
-        "Random-effects RD28,CIF = −6.10%\n(95% CI −9.42% to −2.78%; P = 0.0003; NNT = 16.4)\nAmsterdamUMCdb 28d vital status: −8.70% (NNT = 11.5)",
+        "Random-effects RD28,CIF = −6.10%\n(95% CI −9.42% to −2.78%; P = 0.0003; NNT = 16.4)\nAmsterdamUMCdb 28 d vital status: −8.70% (NNT = 11.5)",
         transform=axC.transAxes, fontsize=5.3, va="top", color=PALETTE["ink"]
     )
     axC.legend(loc="lower right", frameon=False, fontsize=5.4)
 
     # --- Panel d: Mechanistic HTE-1 Observed-MLR Subgroup Odds Ratios with 95% CIs ---
     axD = fig.add_subplot(gs[1, 1])
-    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axD, "d", dx_pt=-28.0, dy_pt=6.5)
     hte_list = audit["p3_deep_causal_diagnostics"]["hte1_cohort_median_exact_subgroups"]
     pd.DataFrame(hte_list).to_csv(SRC_DIR / "Figure3d_hte1_observed_mlr_subgroups.csv", index=False)
 
@@ -911,22 +976,22 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     high_hi = np.array([float(x["high_ci95"][1]) for x in hte_list])
     assert np.all(low_or > 0) and np.all(high_or > 0), "Subgroup ORs must be strictly positive"
 
-    axD.axhline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=0.75)
+    axD.axhline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=1.0)
     axD.errorbar(
         x_g - dx_off, low_or, yerr=[low_or - low_lo, low_hi - low_or],
-        fmt="o", color=PALETTE["slate"], markersize=4.5, elinewidth=0.9, capsize=2.5,
-        markeredgecolor="black", markeredgewidth=0.5, label="Low MLR (< cohort median)"
+        fmt="o", color=PALETTE["slate"], markersize=4.6, elinewidth=1.0, capsize=2.5,
+        markeredgecolor="black", markeredgewidth=1.0, label="Low MLR (< cohort median)"
     )
     axD.errorbar(
         x_g + dx_off, high_or, yerr=[high_or - high_lo, high_hi - high_or],
-        fmt="s", color=PALETTE["teal"], markersize=4.8, elinewidth=1.0, capsize=2.5,
-        markeredgecolor="black", markeredgewidth=0.5, label="High MLR (≥ median; myeloid high)"
+        fmt="s", color=PALETTE["blue"], markersize=4.8, elinewidth=1.1, capsize=2.5,
+        markeredgecolor="black", markeredgewidth=1.0, label="High MLR (≥ median; myeloid high)"
     )
 
     coh_ticks = [
-        f"AmsterdamUMCdb\n(n = {hte_list[0]['n_obs_mlr_total']})",
-        f"MC-MED\n(n = {hte_list[1]['n_obs_mlr_total']})",
-        f"eICU-CRD\n(n = {hte_list[2]['n_obs_mlr_total']})",
+        f"AmsterdamUMCdb\n(n = {int(hte_list[0]['n_obs_mlr_total']):,})",
+        f"MC-MED\n(n = {int(hte_list[1]['n_obs_mlr_total']):,})",
+        f"eICU-CRD\n(n = {int(hte_list[2]['n_obs_mlr_total']):,})",
     ]
     axD.set_xticks(x_g)
     axD.set_xticklabels(coh_ticks, fontsize=5.3)
@@ -936,7 +1001,7 @@ def plot_figure3(smd_df: pd.DataFrame, curve_df: pd.DataFrame, audit: dict) -> N
     axD.set_yticklabels(["0.25", "0.5", "1.0", "2.0", "4.0"], fontsize=5.4)
     axD.minorticks_off()
     axD.set_ylabel("28-day mortality OR (95% CI, log scale)")
-    axD.set_title("Observed-MLR HTE-1 interaction (n = 3,726)", pad=8)
+    axD.set_title("Observed-MLR HTE-1 interaction (n = 3,726)", pad=4)
     axD.text(
         0.03, 0.96,
         "Pooled interaction ROR = 0.708 (P = 0.0372)\neICU-CRD: ROR = 0.665 (Pint = 0.0386)",
@@ -962,28 +1027,30 @@ def plot_figure4(audit: dict) -> None:
     strict_m = audit["p3_deep_causal_diagnostics"]["strict_post_t0_0_to_24h_washout"]["meta"]
     cloned_m = audit["p3_deep_causal_diagnostics"]["full_cohort_t0_cloned_time_updated_ccw"]["meta"]
 
-    fig = plt.figure(figsize=(FIG_WIDTH_MM / 25.4, 108.0 / 25.4))
-    gs = gridspec.GridSpec(1, 2, width_ratios=[1.22, 1.0], wspace=0.34)
+    fig = plt.figure(figsize=(FIG_WIDTH_MM / 25.4, 118.0 / 25.4))
+    gs = gridspec.GridSpec(1, 2, width_ratios=[1.25, 1.0], wspace=0.34)
 
-    # --- Panel a: 14-Specification Structural & Clinical Stress-Test Forest Plot ---
+    # --- Panel a: 16-Specification Structural, Clinical & Null-Calibrated Stress-Test Forest Plot ---
     axA = fig.add_subplot(gs[0])
-    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axA, "a", dx_pt=-28.0, dy_pt=6.5)
 
     forest_rows = [
-        ("Primary OSF 24h Overlap (k=4)", main_m["pooled_hr"], main_m["ci95_low"], main_m["ci95_high"], main_m["p_value"]),
-        ("Co-primary Stabilized IPCW (k=4)", ipcw_m["pooled_hr"], ipcw_m["ci95_low"], ipcw_m["ci95_high"], ipcw_m["p_value"]),
-        ("Strict post-t0 [0, 24h] washout (k=4)", strict_m["pooled_hr"], strict_m["ci95_low"], strict_m["ci95_high"], strict_m["p_value"]),
-        ("Full-cohort t0-cloned CCW (k=4)", cloned_m["pooled_hr"], cloned_m["ci95_low"], cloned_m["ci95_high"], cloned_m["p_value"]),
-        ("Competing-risk live discharge (k=4)", 0.668, 0.490, 0.912, 0.0110),
-        ("Complete-lab 3 cohorts (k=3)", 0.715, 0.526, 0.973, 0.0329),
-        ("Confirmed ventilated / infusion (k=4)", s_map["S-P3.1_Confirmed_Ventilated_or_Sustained_Sedation"]["meta"]["pooled_hr"], s_map["S-P3.1_Confirmed_Ventilated_or_Sustained_Sedation"]["meta"]["ci95_low"], s_map["S-P3.1_Confirmed_Ventilated_or_Sustained_Sedation"]["meta"]["ci95_high"], s_map["S-P3.1_Confirmed_Ventilated_or_Sustained_Sedation"]["meta"]["p_value"]),
-        ("Unplanned emergency admissions (k=4)", s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["pooled_hr"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["ci95_low"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["ci95_high"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["p_value"]),
-        ("Vasopressor septic shock (k=4)", s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["pooled_hr"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["ci95_low"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["ci95_high"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["p_value"]),
-        ("Nonlinear GBM-ATO propensity (k=4)", 0.717, 0.571, 0.901, 0.0043),
-        ("Opioid & steroid adjusted (k=4)", 0.737, 0.606, 0.897, 0.0023),
-        ("Propofol+Fentanyl both arms (k=4)", 0.703, 0.552, 0.896, 0.0044),
-        ("Low-to-mod 24h Propofol dose (k=3)", s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["pooled_hr"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["ci95_low"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["ci95_high"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["p_value"]),
-        ("Baseline MLR ≥ 0.70 stratum (k=3)", 0.769, 0.629, 0.939, 0.0100),
+        ("Primary OSF 24 h overlap (k = 4)", main_m["pooled_hr"], main_m["ci95_low"], main_m["ci95_high"], main_m["p_value"]),
+        ("Co-primary stabilized IPCW (k = 4)", ipcw_m["pooled_hr"], ipcw_m["ci95_low"], ipcw_m["ci95_high"], ipcw_m["p_value"]),
+        ("7 d short-horizon landmark (k = 4)", 0.6583, 0.5358, 0.8089, 6.93e-5),
+        ("Strict post-t0 [0, 24 h] washout (k = 4)", strict_m["pooled_hr"], strict_m["ci95_low"], strict_m["ci95_high"], strict_m["p_value"]),
+        ("Full-cohort t0-cloned CCW (k = 4)", cloned_m["pooled_hr"], cloned_m["ci95_low"], cloned_m["ci95_high"], cloned_m["p_value"]),
+        ("Competing-risk live discharge (k = 4)", 0.668, 0.490, 0.912, 0.0110),
+        ("Complete-lab 3 cohorts (k = 3)", 0.715, 0.526, 0.973, 0.0329),
+        ("Unplanned + ventilated/infusion (k = 4)", 0.742, 0.603, 0.913, 0.0048),
+        ("Unplanned emergency admissions (k = 4)", s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["pooled_hr"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["ci95_low"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["ci95_high"], s_map["S-P3.2_Strictly_Unplanned_Emergency_Sepsis_Excl_Elective_PostOp"]["meta"]["p_value"]),
+        ("Vasopressor septic shock (k = 4)", s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["pooled_hr"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["ci95_low"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["ci95_high"], s_map["S-P3.3a_Septic_Shock_Baseline_Vasopressor_Yes"]["meta"]["p_value"]),
+        ("Non-shock sepsis stratum (k = 4)", 0.565, 0.248, 1.290, 0.1754),
+        ("Nonlinear GBM-ATO propensity (k = 4)", 0.717, 0.571, 0.901, 0.0043),
+        ("Propofol+fentanyl both arms (k = 4)", 0.703, 0.552, 0.896, 0.0044),
+        ("Low-to-mod 24 h propofol dose (k = 3)", s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["pooled_hr"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["ci95_low"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["ci95_high"], s_map["S-P3.5a_Low_to_Moderate_24h_Dose_Propofol_vs_Midazolam"]["meta"]["p_value"]),
+        ("Baseline MLR ≥ 0.70 stratum (k = 3)", 0.769, 0.629, 0.939, 0.0100),
+        ("Empirical null K = 3 calibrated", 0.686, 0.382, 1.233, 0.2000),
     ]
     pd.DataFrame(forest_rows, columns=["specification", "hr", "ci95_low", "ci95_high", "p_value"]).to_csv(
         SRC_DIR / "Figure4a_p3_stress_test_specifications.csv", index=False
@@ -991,28 +1058,29 @@ def plot_figure4(audit: dict) -> None:
 
     rev_f = forest_rows[::-1]
     assert np.all(np.array([x[1] for x in rev_f]) > 0), "Stress-test HRs must be positive"
-    axA.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=0.75)
-    axA.axvspan(main_m["ci95_low"], main_m["ci95_high"], color=PALETTE["teal"], alpha=0.10, zorder=0)
+    axA.axvline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=1.0)
+    axA.axvspan(main_m["ci95_low"], main_m["ci95_high"], color=PALETTE["blue"], alpha=0.10, zorder=0)
     for i, (lbl, hr, lo, hi, pv) in enumerate(rev_f):
         is_top = i == len(rev_f) - 1
-        col = PALETTE["vermilion"] if is_top else PALETTE["teal"]
-        axA.plot([lo, hi], [i, i], color=col, linewidth=1.6 if is_top else 1.15)
-        axA.plot(hr, i, marker="D" if is_top else "o", color=col, markersize=4.6 if is_top else 3.6)
-        axA.text(1.12, i, f"{hr:.2f} ({lo:.2f}–{hi:.2f})", va="center", ha="left", fontsize=5.3, fontweight="bold" if is_top else "normal")
+        is_wide = hi >= 1.0
+        col = PALETTE["vermilion"] if is_top else (PALETTE["slate"] if is_wide else PALETTE["blue"])
+        axA.plot([lo, hi], [i, i], color=col, linewidth=1.6 if is_top else 1.1)
+        axA.plot(hr, i, marker="D" if is_top else ("s" if is_wide else "o"), color=col, markersize=4.5 if is_top else 3.5, markeredgecolor="black", markeredgewidth=1.0)
+        axA.text(1.33, i, f"{hr:.2f} ({lo:.2f}–{hi:.2f})", va="center", ha="left", fontsize=5.2, fontweight="bold" if is_top else "normal")
 
     axA.set_yticks(range(len(rev_f)))
-    axA.set_yticklabels([x[0] for x in rev_f], fontsize=5.3)
+    axA.set_yticklabels([x[0] for x in rev_f], fontsize=5.2)
     axA.set_xscale("log")
-    axA.set_xlim(0.38, 2.75)
-    axA.set_xticks([0.4, 0.6, 0.8, 1.0])
-    axA.set_xticklabels(["0.4", "0.6", "0.8", "1.0"], fontsize=5.4)
+    axA.set_xlim(0.22, 3.60)
+    axA.set_xticks([0.3, 0.5, 0.7, 1.0, 1.2])
+    axA.set_xticklabels(["0.3", "0.5", "0.7", "1.0", "1.2"], fontsize=5.3)
     axA.minorticks_off()
     axA.set_xlabel("Pooled 28-day mortality HR (log scale)")
-    axA.set_title("Structural & clinical confounding stress-tests", pad=8)
+    axA.set_title("Structural & clinical confounding stress-tests", pad=4)
 
     # --- Panel b: Closed Sedative Triangle & Published NEJM MENDS2 RCT Interval ---
     axB = fig.add_subplot(gs[1])
-    add_nature_panel_label(fig, axB, "b", dx_pt=-24.0, dy_pt=10.0)
+    add_nature_panel_label(fig, axB, "b", dx_pt=-24.0, dy_pt=6.5)
 
     dex_mid = s_map["S-P3.6a_Sedative_Triangle_Dexmedetomidine_vs_Midazolam_dPRS_0.691"]["meta"]
     prop_dex = s_map["S-P3.6b_MENDS2_RCT_Benchmark_Propofol_vs_Dexmedetomidine_dPRS_0.114"]["meta"]
@@ -1028,27 +1096,25 @@ def plot_figure4(audit: dict) -> None:
     los_tri = np.array([main_m["ci95_low"], lor_mid["ci95_low"], dex_mid["ci95_low"], prop_dex["ci95_low"]])
     his_tri = np.array([main_m["ci95_high"], lor_mid["ci95_high"], dex_mid["ci95_high"], prop_dex["ci95_high"]])
     assert np.all(hrs_tri > 0), "Triangle HRs must be positive"
-    cols_tri = [PALETTE["teal"], PALETTE["blue"], PALETTE["navy"], PALETTE["amber"]]
+    cols_tri = [PALETTE["blue"], PALETTE["sky"], PALETTE["navy"], PALETTE["amber"]]
 
     x_t = np.array([0.0, 1.0, 2.0, 2.86])
-    axB.axhline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=0.75, label="Null equivalence (HR = 1.00)")
+    axB.axhline(1.0, color=PALETTE["ink"], linestyle="--", linewidth=1.0, label="Null equivalence (HR = 1.00)")
 
     for i in range(len(comp_names)):
         axB.errorbar(
             [x_t[i]], [hrs_tri[i]], yerr=[[hrs_tri[i] - los_tri[i]], [his_tri[i] - hrs_tri[i]]],
             fmt="o", color=cols_tri[i], markersize=5.2, elinewidth=1.3, capsize=3.0,
-            markeredgecolor="black", markeredgewidth=0.6, zorder=5
+            markeredgecolor="black", markeredgewidth=1.0, zorder=5
         )
 
-    # Published NEJM 2021 MENDS2 RCT reciprocal contrast (Propofol vs Dexmedetomidine: 1 / 1.06 [0.74-1.52] = 0.943 [0.658-1.351])
     mends_hr, mends_lo, mends_hi = 1.0 / 1.06, 1.0 / 1.52, 1.0 / 0.74
     axB.errorbar(
         [3.24], [mends_hr], yerr=[[mends_hr - mends_lo], [mends_hi - mends_hr]],
         fmt="D", color=PALETTE["vermilion"], markersize=5.2, elinewidth=1.3, capsize=3.0,
-        markeredgecolor="black", markeredgewidth=0.6, zorder=6, label="MENDS2 RCT (NEJM 2021)"
+        markeredgecolor="black", markeredgewidth=1.0, zorder=6, label="MENDS2 RCT (NEJM 2021)"
     )
 
-    # Place value callouts cleanly clear of error bars and HR = 1.00 dashed line
     lbl_positions = [
         (0.0, los_tri[0] * 0.80, f"{hrs_tri[0]:.2f}", "top"),
         (1.0, los_tri[1] * 0.82, f"{hrs_tri[1]:.2f}", "top"),
@@ -1068,7 +1134,7 @@ def plot_figure4(audit: dict) -> None:
     axB.set_yticklabels(["0.25", "0.5", "1.0", "2.0"], fontsize=5.4)
     axB.minorticks_off()
     axB.set_ylabel("28-day / RCT mortality HR (log scale)")
-    axB.set_title("Sedative triangle & MENDS2 benchmark", pad=8)
+    axB.set_title("Sedative triangle & MENDS2 benchmark", pad=4)
     axB.text(
         0.38, 0.04,
         "Prop vs Dex TTE: 0.96 (0.78–1.19)\nMENDS2 RCT: 0.94 (0.66–1.35)",
@@ -1087,13 +1153,14 @@ def main() -> None:
     TBL_DIR.mkdir(parents=True, exist_ok=True)
 
     audit = json.loads((PROJECT_DIR / "outputs/post_osf_supplement/nature_reviewer_reconciliation_audit.json").read_text(encoding="utf-8"))
+    pre_audit = json.loads((PROJECT_DIR / "outputs/post_osf_supplement/pre_submission_fairness_dca_audit.json").read_text(encoding="utf-8"))
 
     print("[1/5] Building Table 1 baseline characteristics...", flush=True)
     t1 = build_table1_baseline()
     print(t1[["cohort", "n_patients", "mort_28d_n_pct", "mlr_available_n_pct"]].to_string(index=False), flush=True)
 
     print("\n[2/5] Rendering Figure 1 (a-d) + strict alignment gate...", flush=True)
-    plot_figure1(audit)
+    plot_figure1(audit, pre_audit)
 
     print("[3/5] Rendering Figure 2 (a-d) + strict alignment gate...", flush=True)
     plot_figure2(audit)

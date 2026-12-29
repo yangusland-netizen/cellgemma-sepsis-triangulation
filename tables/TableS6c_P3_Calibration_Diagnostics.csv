@@ -1,0 +1,5 @@
+cohort,n_initiators,observed_28d_mortality_pct,predicted_28d_mortality_pct,eo_ratio,calibration_intercept,calibration_slope,brier_score,auroc,propensity_eo_ratio,propensity_brier_score
+eICU-CRD_v2.0,3400,27.35,27.31,0.9983,-0.0534,0.9351,0.1726,0.7256,0.9994,0.2413
+HiRID_v1.1.1,2147,12.02,11.97,0.996,-0.118,0.9299,0.0994,0.705,0.9995,0.2435
+AmsterdamUMCdb_v1.0.2,4800,14.44,18.32,1.2687,-0.0495,1.283,0.0913,0.8559,0.9973,0.0708
+MC-MED_v1.0.1,182,22.53,22.8,1.012,-0.7239,0.355,0.1749,0.6732,1.0023,0.2557

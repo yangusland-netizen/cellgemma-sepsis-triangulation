@@ -1,0 +1,7 @@
+dimension,subgroup,k_cohorts,n_propofol,n_midazolam,pooled_hr,ci95_low,ci95_high,p_value,I2_pct,p_interaction
+Sex,Female,3,2668,1159,0.6473,0.4197,0.9984,0.0491,84.1,0.5922
+Sex,Male,4,4981,1649,0.7338,0.6309,0.8535,5.95e-5,15.1,0.5922
+Age,< 65 years,3,2772,1204,0.7432,0.5037,1.0966,0.1348,76.6,0.7263
+Age,>= 65 years,4,4874,1601,0.6881,0.5712,0.8289,8.31e-5,43.7,0.7263
+Region,Europe (NL + CH),2,5600,1347,0.6091,0.5238,0.7083,1.19e-10,0.0,0.0344
+Region,United States (2 cohorts),2,2097,1485,0.8357,0.6501,1.0744,0.1614,20.0,0.0344

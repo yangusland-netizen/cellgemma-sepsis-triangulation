@@ -1,0 +1,9 @@
+group,deaths,n_total,mortality_28d_pct,wilson_ci95_low_pct,wilson_ci95_high_pct
+Plc SRS1,9,29,31.03,17.28,49.23
+Hyd SRS1,6,28,21.43,10.21,39.54
+Plc SRS2,6,30,20.0,9.51,37.31
+Hyd SRS2,16,30,53.33,36.14,69.77
+MARS Q1,24,120,20.0,13.82,28.04
+MARS Q2,21,120,17.5,11.74,25.28
+MARS Q3,30,119,25.21,18.27,33.7
+MARS Q4,39,120,32.5,24.78,41.31

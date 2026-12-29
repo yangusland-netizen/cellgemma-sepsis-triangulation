@@ -1,0 +1,8 @@
+required_ard_threshold_pct,nb_universal_propofol_all4_per_100,nb_universal_propofol_obs_mlr3_per_100,nb_mlr_ge_070_selective_per_100,nb_oof_cate_guided_per_100,nb_midazolam_default_per_100,pct_treated_cate_guided
+0.0,5.731,2.328,2.572,2.159,0.0,99.4
+1.0,4.731,1.328,2.078,1.637,0.0,73.2
+2.0,3.731,0.328,1.584,0.577,0.0,65.9
+3.0,2.731,-0.672,1.09,0.405,0.0,55.6
+5.0,0.731,-2.672,0.103,0.405,0.0,35.9
+8.0,-2.269,-5.672,-1.379,-0.754,0.0,22.6
+10.0,-4.269,-7.672,-2.366,-1.248,0.0,17.0
