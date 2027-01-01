@@ -1,0 +1,128 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "Title <= 15 words & zero punctuation",
+      "value": "12 words ('Triangulating single-cell perturbation modeling with preregistered target trial emulations for sepsis pharmacotherapy')",
+      "passed": true
+    },
+    {
+      "check": "8 authors in exact order (1,2,6,5,4,3,8,7) + both corresponding emails",
+      "value": "Tao Yang^1,†^, Liang Chen^2,†^, Jiafeng Wang^1,†^, Lulong Bo^1^, Wenbin Lu^1^, Zhengyu Jiang^1^, Shuogui Xu^3,\\*^ and Jinjun Bian^1,\\*^",
+      "passed": true
+    },
+    {
+      "check": "Unstructured Abstract <= 150 words & zero citations",
+      "value": "146 words",
+      "passed": true
+    },
+    {
+      "check": "Exact npj Digital Medicine H1 section order",
+      "value": [
+        "Introduction",
+        "Results",
+        "Discussion",
+        "Methods",
+        "Data Availability",
+        "Code availability",
+        "Acknowledgements",
+        "Author contributions",
+        "Competing interests"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Zero subheadings in Introduction and Discussion",
+      "value": true,
+      "passed": true
+    },
+    {
+      "check": "Figure 1 legend <= 350 words, holistic title, verbal symbols",
+      "value": "251 words | title='Pre-registered virtual-cell triangulation workflow and pre-unblinding candidate selection.'",
+      "passed": true
+    },
+    {
+      "check": "Figure 2 legend <= 350 words, holistic title, verbal symbols",
+      "value": "296 words | title='Clinical transcriptomic anchoring in VANISH and MARS and unblinded 11-trial causal triangulation.'",
+      "passed": true
+    },
+    {
+      "check": "Figure 3 legend <= 350 words, holistic title, verbal symbols",
+      "value": "260 words | title='Transatlantic target trial emulation of early propofol versus midazolam and observed-MLR endotype interaction.'",
+      "passed": true
+    },
+    {
+      "check": "Figure 4 legend <= 350 words, holistic title, verbal symbols",
+      "value": "207 words | title='Confounding stress-testing of propofol versus midazolam and within-class sedative comparisons against the MENDS2 trial.'",
+      "passed": true
+    },
+    {
+      "check": "Supplementary Tables S1..S8 cited sequentially",
+      "value": [
+        [
+          "S1",
+          7083
+        ],
+        [
+          "S2",
+          10477
+        ],
+        [
+          "S3",
+          25260
+        ],
+        [
+          "S4",
+          25260
+        ],
+        [
+          "S5",
+          25260
+        ],
+        [
+          "S6",
+          25260
+        ],
+        [
+          "S7",
+          25260
+        ],
+        [
+          "S8",
+          62331
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "check": "Zero 'P < 0.0001' truncation in main text & supplement",
+      "value": true,
+      "passed": true
+    },
+    {
+      "check": "Every 'significant/significantly' accompanied by P value (Page 28 rule)",
+      "value": [],
+      "passed": true
+    },
+    {
+      "check": "Zero slash-separated italicized gene symbols (Page 31 rule)",
+      "value": [],
+      "passed": true
+    },
+    {
+      "check": "All mandatory declarations & live persistent IDs present",
+      "value": true,
+      "passed": true
+    },
+    {
+      "check": "Zero prohibited database wording across all submission files",
+      "value": [],
+      "passed": true
+    },
+    {
+      "check": "Sealed clinical outcome vault SHA-256 unchanged",
+      "value": "d9050a44c095a26ea65e99cd6468ec6e7ae2e20c31f755a717c297e479368f48",
+      "passed": true
+    }
+  ]
+}

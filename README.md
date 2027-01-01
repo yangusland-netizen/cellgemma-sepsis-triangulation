@@ -1,16 +1,17 @@
-# Triangulating Single-Cell Perturbation Modeling with Preregistered Target Trial Emulations for Sepsis Drug Repurposing
+# Triangulating Single-Cell Perturbation Modeling with Preregistered Target Trial Emulations for Sepsis Pharmacotherapy
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![OSF Preregistration](https://img.shields.io/badge/OSF_Preregistration-osf.io%2F5vxft-teal)](https://osf.io/5vxft)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25613609-blue)](https://doi.org/10.5281/zenodo.25613609)
 
-Official analytic code, multilingual 58-drug ATC-4 pharmacological dictionary, calibrated primary human myeloid PBMC Stage-2 adapter parameters, cryptographic outcome-blinding gates, and aggregated summary datasets for the *npj Digital Medicine* study:
+Official analytic code, multilingual 58-drug ATC-4 pharmacological dictionary, calibrated primary human myeloid PBMC Stage-2 adapter parameters, cryptographic post-registration outcome-vault verification gates, and aggregated summary datasets for the *npj Digital Medicine* study:
 
-> **Triangulating single cell perturbation modeling with preregistered target trial emulations for sepsis drug repurposing**
+> **Triangulating single-cell perturbation modeling with preregistered target trial emulations for sepsis pharmacotherapy**
 
 ## 1. Governance & Zero Patient-Data Leakage Attestation
 
-- **Timestamped Preregistration**: Locked prior to clinical outcome unblinding on the Open Science Framework (`https://osf.io/5vxft`).
-- **Sealed Outcome Vault Fingerprint**: During initial database harmonization (`03_duckdb_four_cohort_harmonizer.py`), all clinical outcome columns were physically stripped into an isolated local vault with SHA-256 checksum `d9050a44c095a26ea65e99cd6468ec6e7ae2e20c31f755a717c297e479368f48` (`516,678` bytes).
+- **Timestamped Preregistration**: Locked prior to clinical outcome estimation on the Open Science Framework (`https://osf.io/5vxft`).
+- **Sealed Outcome Vault Fingerprint**: Under investigator-enforced pre-registration separation paired with post-registration cryptographic immutability (`03_duckdb_four_cohort_harmonizer.py`), all clinical outcome columns were physically stripped into an isolated local vault with SHA-256 checksum `d9050a44c095a26ea65e99cd6468ec6e7ae2e20c31f755a717c297e479368f48` (`516,678` bytes).
 - **Strict DUA Compliance**: In accordance with PhysioNet (`eICU-CRD v2.0`, `HiRID v1.1.1`, `MC-MED v1.0.1`) and Amsterdam Medical Data Science (`AmsterdamUMCdb v1.0.2`) Data Use Agreements, **zero patient-level records or `.parquet` files are included in this repository**. Only code, model calibration weights, drug dictionaries, and aggregated study-level summary tables are distributed.
 
 ## 2. Repository Structure
@@ -27,8 +28,9 @@ Official analytic code, multilingual 58-drug ATC-4 pharmacological dictionary, c
 - `10_post_osf_schuemie_and_p3_deep_sensitivity.py` — Post-OSF clinical stress-testing, empirical null calibration, and closed sedative triangle benchmarking against `MENDS2`.
 - `11_generate_publication_figures_and_tables.py` — Deterministic Nature Portfolio vector/raster figure generator (`Figures 1–4`, `Table 1`, `Table S5`) with automated `nature-figure` panel-alignment QA.
 - `12_peer_review_empirical_revisions.py` & `14_nature_reviewer_empirical_reconciliation.py` — Competing-risk live-discharge retention, REML/one-stage IPD pooling, nonlinear `GBM-ATO`, fentanyl/steroid co-exposure isolation, strict post-`t0` `[0, 24 h]` washout, full-cohort `t0`-cloned time-updated CCW (`N = 43,382`), compound-cluster bootstrap CIs, and observed-`MLR` attrition diagnostics.
+- `15_pre_submission_statistics_fairness_dca.py`, `16_audit_npj_submission_contract.py`, & `17_resolve_npj_stress_test_findings.py` — Demographic/regional subgroup fairness, five-fold out-of-fold risk calibration, Vickers-Elkin prognostic & AIPW causal decision curves, 7-day landmark survival, full 6-edge `N01AX_SED` sedative clique, and deterministic 15-check *npj Digital Medicine* submission contract audit.
 - `configs/icu_atc_drug_dictionary.json` — Canonical SMILES, ATC-4 mappings, and adult clinical `Cmax` (`uM`) parameters for all 58 drugs.
-- `aggregated_results/`, `manuscript_tables/`, & `figure_source_data/` — Aggregated CSV/JSON outputs reproducing every table and figure panel.
+- `aggregated_results/`, `tables/`, & `figures_source_data/` — Aggregated CSV/JSON outputs reproducing every table and figure panel.
 
 ## 3. System Requirements & Execution Order
 
@@ -40,4 +42,4 @@ Official analytic code, multilingual 58-drug ATC-4 pharmacological dictionary, c
   conda activate cellgemma-sepsis
   ```
 - **Reproducing Figures & Aggregated Tables Immediately (No Credentialed EHR Download Required)**:
-  All aggregated trial JSON/CSV summaries and figure source-data files are provided in `aggregated_results/` and `figure_source_data/`. Once credentialed raw datasets (`eICU-CRD v2.0`, `HiRID v1.1.1`, `AmsterdamUMCdb v1.0.2`, `MC-MED v1.0.1`) and public transcriptomes (`OpenProblems NeurIPS 2023`, `GSE167363`, `E-MTAB-7581`, `GSE65682`) are placed under their configured local database directories, execute scripts `01` through `14` sequentially.
+  All aggregated trial JSON/CSV summaries and figure source-data files are provided in `aggregated_results/` and `figure_source_data/`. Once credentialed raw datasets (`eICU-CRD v2.0`, `HiRID v1.1.1`, `AmsterdamUMCdb v1.0.2`, `MC-MED v1.0.1`) and public transcriptomes (`GSE279945`, `GSE167363`, `E-MTAB-7581`, `GSE65682`) are placed under their configured local database directories, execute scripts `01` through `17` sequentially.
